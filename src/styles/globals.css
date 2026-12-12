@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default Theme: Tangerine Punch (Light Mode) */
+    --background: #fffbf5;
+    --foreground: #000000;
+
+    --card: #ffffff;
+    --card-foreground: #000000;
+
+    --primary: #ff8a00;
+    --primary-foreground: #000000;
+
+    --secondary: #ffe566;
+    --secondary-foreground: #000000;
+
+    --muted: #f5efe6;
+    --muted-foreground: #525252;
+
+    /* Semantic Status Tokens */
+    --success: #10b981;
+    --success-foreground: #000000;
+
+    --info: #06b6d4;
+    --info-foreground: #000000;
+
+    --warning: #eab308;
+    --warning-foreground: #000000;
+
+    --destructive: #be123c;
+    --destructive-foreground: #ffffff;
+
+    /* Portfolio Surface & Brand Tokens */
+    --dark-surface: #141923;
+    --brand-github: #181717;
+    --brand-linkedin: #0a66c2;
+    --brand-whatsapp: #25d366;
+
+    /* Border & Ring */
+    --border: #000000;
+    --ring: #000000;
+
+    /* Pattern Ink Tokens (Wonder 1:1 — Light) */
+    --dot-ink: rgba(0, 0, 0, 0.18);
+    --pattern-ink-strong: rgba(0, 0, 0, 0.16);
+    --pattern-ink-soft: rgba(0, 0, 0, 0.06);
+    --pattern-hatch-ink: rgba(0, 0, 0, 0.16);
+
+    /* Geometry & Hard Offset Shadow Ladder (Punch UI + Wonder 1:1) */
+    --radius: 0px;
+    --shadow-sm: 2px 2px 0px 0px var(--border);
+    --shadow-pill: 3px 3px 0px 0px var(--border);
+    --shadow: 4px 4px 0px 0px var(--border);
+    --shadow-lg: 6px 6px 0px 0px var(--border);
+    --shadow-xl: 8px 8px 0px 0px var(--border);
+    --shadow-board: 10px 10px 0px 0px var(--border);
+    --shadow-2xl: 12px 12px 0px 0px var(--border);
+  }
+
+  .dark {
+    --background: #1c1917;
+    --foreground: #fafaf9;
+
+    --card: #292524;
+    --card-foreground: #fafaf9;
+
+    --primary: #ff8a00;
+    --primary-foreground: #000000;
+
+    --secondary: #facc15;
+    --secondary-foreground: #000000;
+
+    --muted: #332e2c;
+    --muted-foreground: #a8a29e;
+
+    --dark-surface: #141923;
+
+    --border: #fafaf9;
+    --ring: #fafaf9;
+
+    /* Pattern Ink Tokens (Wonder 1:1 — Dark) */
+    --dot-ink: rgba(250, 250, 249, 0.18);
+    --pattern-ink-strong: rgba(250, 250, 249, 0.14);
+    --pattern-ink-soft: rgba(250, 250, 249, 0.05);
+    --pattern-hatch-ink: rgba(0, 0, 0, 0.18);
+
+    --shadow-sm: 2px 2px 0px 0px var(--border);
+    --shadow-pill: 3px 3px 0px 0px var(--border);
+    --shadow: 4px 4px 0px 0px var(--border);
+    --shadow-lg: 6px 6px 0px 0px var(--border);
+    --shadow-xl: 8px 8px 0px 0px var(--border);
+    --shadow-board: 10px 10px 0px 0px var(--border);
+    --shadow-2xl: 12px 12px 0px 0px var(--border);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Sembunyikan scrollbar visual agar tab ≡ MENU menempel bersih di tepi kanan */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* 1. Graph Grid (36px) — Opsional / alternatif */
+  .bg-pattern-graph {
+    background-image:
+      linear-gradient(to right, var(--pattern-ink-strong) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-ink-strong) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* 2. Fine Crosshair (+, 6px dalam grid 28px) — Opsional / alternatif */
+  .bg-pattern-crosshair {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M 14 11 L 14 17 M 11 14 L 17 14' stroke='%23000000' stroke-width='1' stroke-opacity='0.26' fill='none'/%3E%3C/svg%3E");
+    background-size: 28px 28px;
+  }
+
+  .dark .bg-pattern-crosshair {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M 14 11 L 14 17 M 11 14 L 17 14' stroke='%23fafaf9' stroke-width='1' stroke-opacity='0.26' fill='none'/%3E%3C/svg%3E");
+  }
+
+  /* 3. Dot Grid (18px, radius 1.2px) — Aktif di STACK_WALL.TSX */
+  .bg-pattern-dot {
+    background-image: radial-gradient(
+      circle,
+      var(--dot-ink) 1.2px,
+      transparent 1.2px
+    );
+    background-size: 18px 18px;
+  }
+
+  /* 4. Fine Diagonal Hatch (1px, 45deg, 10px) — Aktif di 04 // KONTAK & Modal Hero */
+  .bg-pattern-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--pattern-hatch-ink) 0px,
+      var(--pattern-hatch-ink) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  }
+
+  /* 5. Milimeter Blok (80px Major + 20px Minor) — Aktif di 02 // KARYA PILIHAN & Modal Case Body */
+  .bg-pattern-milimeter {
+    background-image:
+      linear-gradient(to right, var(--pattern-ink-strong) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-ink-strong) 1px, transparent 1px),
+      linear-gradient(to right, var(--pattern-ink-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-ink-soft) 1px, transparent 1px);
+    background-size:
+      80px 80px,
+      80px 80px,
+      20px 20px,
+      20px 20px;
+  }
+}
+
+/* Bidirectional Outward Square Wipe (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Inverted Running Marquee Base Keyframe */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 44s linear infinite;
+  will-change: transform;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
