@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetailView } from "@/components/overlays/project-detail-view";
-import { PROJECTS_DATA } from "@/data/projects";
+import { getProjectBySlug, getProjects } from "@/data/projects.server";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return PROJECTS_DATA.map((project) => ({ slug: project.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = PROJECTS_DATA.find((item) => item.slug === slug);
+  const project = getProjectBySlug(slug);
   if (!project) return {};
 
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = PROJECTS_DATA.find((item) => item.slug === slug);
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     notFound();

@@ -48,10 +48,23 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  const closeProjectModal = React.useCallback(() => {
+    setActiveProjectSlug(null);
+    if (typeof window !== "undefined" && pushedUrlRef.current) {
+      pushedUrlRef.current = false;
+      window.history.back();
+    }
+  }, []);
+
   const openMenu = React.useCallback(() => {
     setActiveSkillSlug(null);
+    if (pushedUrlRef.current) {
+      closeProjectModal();
+    } else {
+      setActiveProjectSlug(null);
+    }
     setMenuOpen(true);
-  }, []);
+  }, [closeProjectModal]);
 
   const closeMenu = React.useCallback(() => {
     setMenuOpen(false);
@@ -59,8 +72,13 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
 
   const toggleMenu = React.useCallback(() => {
     setActiveSkillSlug(null);
+    if (pushedUrlRef.current) {
+      closeProjectModal();
+    } else {
+      setActiveProjectSlug(null);
+    }
     setMenuOpen((prev) => !prev);
-  }, []);
+  }, [closeProjectModal]);
 
   const openSkillOverlay = React.useCallback((slug: string) => {
     setMenuOpen(false);
@@ -97,14 +115,6 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
         "",
         `/projects/${slug}`
       );
-    }
-  }, []);
-
-  const closeProjectModal = React.useCallback(() => {
-    setActiveProjectSlug(null);
-    if (typeof window !== "undefined" && pushedUrlRef.current) {
-      pushedUrlRef.current = false;
-      window.history.back();
     }
   }, []);
 

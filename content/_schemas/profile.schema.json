@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio Profile Data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "role",
+    "locationShort",
+    "locationCity",
+    "locationMeta",
+    "coordinates",
+    "estLabel",
+    "sheetsLabel",
+    "experienceYears",
+    "experienceLabel",
+    "openToWork",
+    "email",
+    "whatsappNumber",
+    "whatsappUrl",
+    "githubUrl",
+    "linkedinUrl",
+    "cvPdfUrl",
+    "domain",
+    "marqueeItems",
+    "aboutHeadline",
+    "aboutBio",
+    "craftObject",
+    "contactHeadline",
+    "contactLead"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "$ref": "#/$defs/localizedText" },
+    "locationShort": { "type": "string" },
+    "locationCity": { "type": "string" },
+    "locationMeta": { "$ref": "#/$defs/localizedText" },
+    "coordinates": { "type": "string" },
+    "estLabel": { "type": "string" },
+    "sheetsLabel": { "type": "string" },
+    "experienceYears": { "type": "string" },
+    "experienceLabel": { "$ref": "#/$defs/localizedText" },
+    "openToWork": { "type": "boolean" },
+    "email": { "type": "string", "format": "email" },
+    "whatsappNumber": { "type": "string" },
+    "whatsappUrl": { "type": "string" },
+    "githubUrl": { "type": "string" },
+    "linkedinUrl": { "type": "string" },
+    "cvPdfUrl": {
+      "$ref": "#/$defs/localizedText",
+      "description": "Path relatif file CV PDF dari folder public/ untuk versi ID dan EN, mis. /cv/Alifudin-Nuryansyah-Putra-CV-ID.pdf"
+    },
+    "domain": { "type": "string" },
+    "marqueeItems": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "aboutHeadline": { "$ref": "#/$defs/localizedText" },
+    "aboutBio": { "$ref": "#/$defs/localizedText" },
+    "craftObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "en"],
+      "properties": {
+        "id": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["peran", "lokasi", "spesialisasi", "status"],
+          "properties": {
+            "peran": { "type": "string" },
+            "lokasi": { "type": "string" },
+            "spesialisasi": { "type": "array", "items": { "type": "string" } },
+            "status": { "type": "string" }
+          }
+        },
+        "en": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "location", "specialties", "status"],
+          "properties": {
+            "role": { "type": "string" },
+            "location": { "type": "string" },
+            "specialties": { "type": "array", "items": { "type": "string" } },
+            "status": { "type": "string" }
+          }
+        }
+      }
+    },
+    "contactHeadline": { "$ref": "#/$defs/localizedText" },
+    "contactLead": { "$ref": "#/$defs/localizedText" }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "en"],
+      "properties": {
+        "id": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    }
+  }
+}

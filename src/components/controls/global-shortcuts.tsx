@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { toast } from "@/components/ui/sonner";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
@@ -21,12 +20,12 @@ function isEditableElement(target: EventTarget | null): boolean {
  * - M   -> Toggle Fullsize Creative Menu Overlay (SHEET 99)
  * - D   -> Toggle Dark / Light Mode (dengan Outward Square Wipe)
  * - T   -> Cycle 6 Punch UI Themes (dengan Outward Square Wipe + toast)
+ * - L   -> Toggle Bahasa ID / EN (dengan toast)
  * - ESC -> Tutup Modal / Overlay aktif
  *
- * Otomatis mengabaikan input/textarea/select/contenteditable & halaman /admin.
+ * Otomatis mengabaikan input/textarea/select/contenteditable.
  */
 export function GlobalShortcuts() {
-  const pathname = usePathname();
   const {
     menuOpen,
     activeSkillSlug,
@@ -43,9 +42,6 @@ export function GlobalShortcuts() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditableElement(event.target)) return;
-
-      // Jangan ganggu pengetikan di CMS /admin
-      if (pathname?.startsWith("/admin")) return;
 
       const key = event.key.toLowerCase();
 
@@ -91,7 +87,6 @@ export function GlobalShortcuts() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
-    pathname,
     menuOpen,
     activeSkillSlug,
     activeProjectSlug,

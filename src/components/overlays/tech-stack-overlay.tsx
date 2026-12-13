@@ -5,59 +5,23 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  Database,
   Image as ImageIcon,
-  Layers,
   Lock,
-  Wrench,
   X,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import type { ProjectItem } from "@/data/projects";
+import { SKILLS_DATA } from "@/data/skills";
 import {
-  PROJECTS_DATA,
-  type ProjectAccentToken,
-  type ProjectItem,
-} from "@/data/projects";
-import { SKILLS_DATA, type SkillCategory } from "@/data/skills";
+  PROJECT_ACCENT_SURFACE,
+  SKILL_CATEGORY_META,
+} from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
 import { useOverlay } from "@/lib/overlay-context";
+import { useProjects } from "@/lib/projects-context";
 import { cn } from "@/lib/utils";
-
-const CATEGORY_META: Record<
-  SkillCategory,
-  {
-    surface: string;
-    labelId: string;
-    labelEn: string;
-    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  }
-> = {
-  frontend: {
-    surface: "bg-primary text-primary-foreground",
-    labelId: "FRONTEND & UI",
-    labelEn: "FRONTEND & UI",
-    icon: Layers,
-  },
-  backend: {
-    surface: "bg-secondary text-secondary-foreground",
-    labelId: "BACKEND & DATABASE",
-    labelEn: "BACKEND & DATABASE",
-    icon: Database,
-  },
-  tools: {
-    surface: "bg-info text-info-foreground",
-    labelId: "ARSITEKTUR & TOOLS",
-    labelEn: "ARCHITECTURE & TOOLS",
-    icon: Wrench,
-  },
-};
-
-const PROJECT_ACCENT_BG: Record<ProjectAccentToken, string> = {
-  primary: "bg-primary text-primary-foreground",
-  secondary: "bg-secondary text-secondary-foreground",
-  info: "bg-info text-info-foreground",
-  success: "bg-success text-success-foreground",
-};
 
 function getDeckRotation(index: number, total: number): number {
   if (total <= 1) return 0;
@@ -75,6 +39,7 @@ const FALLBACK_USE_CASES: Record<string, string[]> = {
 export function TechStackOverlay() {
   const { activeSkillSlug, closeSkillOverlay, openProjectModal } = useOverlay();
   const { locale, t } = useLanguage();
+  const projects = useProjects();
   const [hoveredSlug, setHoveredSlug] = React.useState<string | null>(null);
   const [activeSlide, setActiveSlide] = React.useState(0);
   const swipeRef = React.useRef<HTMLDivElement | null>(null);
@@ -87,9 +52,9 @@ export function TechStackOverlay() {
   const matchedProjects: ProjectItem[] = React.useMemo(() => {
     if (!skill) return [];
     return skill.projectSlugs
-      .map((slug) => PROJECTS_DATA.find((p) => p.slug === slug))
+      .map((slug) => projects.find((p) => p.slug === slug))
       .filter((p): p is ProjectItem => Boolean(p));
-  }, [skill]);
+  }, [skill, projects]);
 
   // Lock body scroll while overlay is open
   React.useEffect(() => {
@@ -159,10 +124,10 @@ export function TechStackOverlay() {
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 className={cn(
                   "flex -rotate-1 items-center gap-2 border-2 border-white px-3.5 py-2 shadow-[4px_4px_0px_#ffffff] lg:gap-2.5 lg:px-5 lg:py-2.5 lg:shadow-[5px_5px_0px_#ffffff]",
-                  CATEGORY_META[skill.category].surface
+                  SKILL_CATEGORY_META[skill.category].surface
                 )}
               >
-                {React.createElement(CATEGORY_META[skill.category].icon, {
+                {React.createElement(SKILL_CATEGORY_META[skill.category].icon, {
                   className: "size-4 lg:size-[18px]",
                   strokeWidth: 2.75,
                 })}
@@ -175,10 +140,10 @@ export function TechStackOverlay() {
               <div className="hidden flex-col gap-0.5 lg:flex">
                 <span className="font-mono text-xs font-black uppercase tracking-[0.14em] text-secondary">
                   {locale === "en"
-                    ? `${CATEGORY_META[skill.category].labelEn} • USED IN ${String(
+                    ? `${SKILL_CATEGORY_META[skill.category].labelEn} • USED IN ${String(
                         matchedProjects.length
                       ).padStart(2, "0")} PROJECTS`
-                    : `${CATEGORY_META[skill.category].labelId} • DIPAKAI DI ${String(
+                    : `${SKILL_CATEGORY_META[skill.category].labelId} • DIPAKAI DI ${String(
                         matchedProjects.length
                       ).padStart(2, "0")} PROYEK`}
                 </span>
@@ -203,10 +168,10 @@ export function TechStackOverlay() {
             <div className="flex flex-col gap-0.5 pt-1 lg:hidden">
               <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-secondary">
                 {locale === "en"
-                  ? `${CATEGORY_META[skill.category].labelEn} • ${String(
+                  ? `${SKILL_CATEGORY_META[skill.category].labelEn} • ${String(
                       matchedProjects.length
                     ).padStart(2, "0")} PROJECTS`
-                  : `${CATEGORY_META[skill.category].labelId} • ${String(
+                  : `${SKILL_CATEGORY_META[skill.category].labelId} • ${String(
                       matchedProjects.length
                     ).padStart(2, "0")} PROYEK`}
               </span>
@@ -247,14 +212,18 @@ export function TechStackOverlay() {
                 className="flex w-full max-w-[560px] flex-col gap-5 border-2 border-black bg-card p-6 text-card-foreground shadow-[10px_10px_0px_var(--secondary)] lg:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 border-2 border-border bg-secondary px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-secondary-foreground">
-                    <Lock className="size-3" strokeWidth={2.75} />
+                  <Badge
+                    variant="secondary"
+                    noShadow
+                    className="gap-2 px-2.5 py-1 font-mono text-[10px] font-black tracking-[0.12em]"
+                  >
+                    <Lock strokeWidth={2.75} />
                     <span>
                       {locale === "en"
                         ? "INTERNAL & CLIENT SYSTEMS (NDA)"
                         : "PROYEK INTERNAL & KLIEN (NDA)"}
                     </span>
-                  </span>
+                  </Badge>
                 </div>
 
                 <div className="space-y-2">
@@ -277,12 +246,14 @@ export function TechStackOverlay() {
                       "Team Workflow",
                     ]
                   ).map((tag) => (
-                    <span
+                    <Badge
                       key={tag}
-                      className="border-2 border-border bg-muted px-2.5 py-1 font-mono text-[11px] font-bold text-foreground"
+                      variant="muted"
+                      noShadow
+                      className="px-2.5 py-1 font-mono text-[11px] font-bold normal-case tracking-normal text-foreground"
                     >
                       {tag}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
 
@@ -292,18 +263,19 @@ export function TechStackOverlay() {
                       ? "NOT IN PUBLIC SHOWCASE"
                       : "TIDAK TERMASUK SHOWCASE PUBLIK"}
                   </span>
-                  <button
+                  <Button
                     type="button"
+                    variant="default"
                     onClick={handleGoToContact}
-                    className="inline-flex cursor-pointer items-center gap-2 border-2 border-border bg-primary px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] text-primary-foreground shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                    className="h-auto cursor-pointer px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal-pill hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] [&_svg]:size-3.5"
                   >
                     <span>
                       {locale === "en"
                         ? "ASK ABOUT THIS EXPERIENCE"
                         : "TANYAKAN PENGALAMAN INI"}
                     </span>
-                    <ArrowRight className="size-3.5" strokeWidth={2.75} />
-                  </button>
+                    <ArrowRight strokeWidth={2.75} />
+                  </Button>
                 </div>
               </motion.div>
             </div>
@@ -361,7 +333,7 @@ export function TechStackOverlay() {
                       <div
                         className={cn(
                           "relative flex h-[196px] flex-col justify-between border-b-2 border-black p-5",
-                          PROJECT_ACCENT_BG[project.accentToken]
+                          PROJECT_ACCENT_SURFACE[project.accentToken]
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -373,14 +345,7 @@ export function TechStackOverlay() {
                           </span>
                         </div>
 
-                        <motion.div
-                          layoutId={
-                            MOTION_CONFIG.sharedLayoutProjectModal
-                              ? `project-visual-${project.slug}`
-                              : undefined
-                          }
-                          className="flex h-[108px] w-full flex-col items-center justify-center gap-1.5 overflow-clip border-2 border-black bg-card text-foreground shadow-[4px_4px_0px_#000000]"
-                        >
+                        <div className="flex h-[108px] w-full flex-col items-center justify-center gap-1.5 overflow-clip border-2 border-black bg-card text-foreground shadow-[4px_4px_0px_#000000]">
                           {project.screenshots[0]?.src ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -396,7 +361,7 @@ export function TechStackOverlay() {
                               </span>
                             </>
                           )}
-                        </motion.div>
+                        </div>
                       </div>
 
                       {/* Card Content Body */}
@@ -451,7 +416,7 @@ export function TechStackOverlay() {
                       <div
                         className={cn(
                           "flex h-[176px] flex-col justify-between border-b-2 border-black p-4",
-                          PROJECT_ACCENT_BG[project.accentToken]
+                          PROJECT_ACCENT_SURFACE[project.accentToken]
                         )}
                       >
                         <span className="w-fit border-2 border-black bg-card px-2 py-0.5 font-mono text-[10px] font-black uppercase text-foreground">

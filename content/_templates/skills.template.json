@@ -1,0 +1,16 @@
+{
+  "$schema": "../_schemas/skills.schema.json",
+  "skills": [
+    {
+      "id": "skill-nama",
+      "slug": "nama-skill",
+      "name": "Nama Skill",
+      "category": "frontend",
+      "context": {
+        "id": "",
+        "en": ""
+      },
+      "projectSlugs": []
+    }
+  ]
+}

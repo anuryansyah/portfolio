@@ -1,0 +1,91 @@
+{
+  "$schema": "../_schemas/project.schema.json",
+  "slug": "nama-proyek",
+  "hidden": false,
+  "category": {
+    "id": "",
+    "en": ""
+  },
+  "period": "",
+  "role": "",
+  "sector": "",
+  "architecture": "",
+  "title": {
+    "id": "",
+    "en": ""
+  },
+  "summary": {
+    "id": "",
+    "en": ""
+  },
+  "stickerLabel": "",
+  "accentToken": "primary",
+  "stack": ["React.js"],
+  "screenshots": [
+    { "label": "01 / ", "src": "" },
+    { "label": "02 / ", "src": "" },
+    { "label": "03 / ", "src": "" },
+    { "label": "04 / ", "src": "" }
+  ],
+  "liveUrl": "",
+  "repoUrl": "",
+  "caseStudy": {
+    "challengeTitle": {
+      "id": "",
+      "en": ""
+    },
+    "challengeBody": {
+      "id": "",
+      "en": ""
+    },
+    "solutions": [
+      {
+        "num": "01",
+        "title": {
+          "id": "",
+          "en": ""
+        },
+        "desc": {
+          "id": "",
+          "en": ""
+        }
+      },
+      {
+        "num": "02",
+        "title": {
+          "id": "",
+          "en": ""
+        },
+        "desc": {
+          "id": "",
+          "en": ""
+        }
+      },
+      {
+        "num": "03",
+        "title": {
+          "id": "",
+          "en": ""
+        },
+        "desc": {
+          "id": "",
+          "en": ""
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "id": "",
+        "en": ""
+      },
+      {
+        "id": "",
+        "en": ""
+      },
+      {
+        "id": "",
+        "en": ""
+      }
+    ]
+  }
+}

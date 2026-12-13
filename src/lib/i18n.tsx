@@ -28,7 +28,6 @@ export const UI_DICTIONARY = {
     works: {
       pill: "02 // PRODUK & SISTEM",
       heading: "Eksplorasi & Proyek Unggulan",
-      count: "04 ARSIP PROYEK",
       viewDetail: "LIHAT DETAIL",
       liveDemo: "LIVE DEMO",
       preview: "PREVIEW",
@@ -36,7 +35,6 @@ export const UI_DICTIONARY = {
     toolkit: {
       pill: "03 // TOOLKIT & STACK",
       heading: "Teknologi yang Saya Gunakan",
-      cornerSticker: "FULLSTACK READY • 17 TOOLS",
       windowTitle: "TOOLKIT // STACK_WALL.TSX",
       legendFrontend: "FRONTEND",
       legendBackend: "BACKEND & DB",
@@ -61,7 +59,6 @@ export const UI_DICTIONARY = {
       themeAria: "Pilih preset warna tema",
       darkToggleAria: "Ganti mode gelap atau terang",
       menuAria: "Buka navigasi menu",
-      menuSoonToast: "Menu Overlay (SHEET 99) akan dihubungkan pada Fase 3.",
     },
     errors: {
       notFoundBadge: "HALAMAN TIDAK DITEMUKAN",
@@ -93,7 +90,6 @@ export const UI_DICTIONARY = {
     works: {
       pill: "02 // PRODUCTS & SYSTEMS",
       heading: "Featured Explorations & Builds",
-      count: "04 PROJECT ARCHIVES",
       viewDetail: "VIEW DETAILS",
       liveDemo: "LIVE DEMO",
       preview: "PREVIEW",
@@ -101,7 +97,6 @@ export const UI_DICTIONARY = {
     toolkit: {
       pill: "03 // TOOLKIT & STACK",
       heading: "Technologies I Build With",
-      cornerSticker: "FULLSTACK READY • 17 TOOLS",
       windowTitle: "TOOLKIT // STACK_WALL.TSX",
       legendFrontend: "FRONTEND",
       legendBackend: "BACKEND & DB",
@@ -126,7 +121,6 @@ export const UI_DICTIONARY = {
       themeAria: "Select color theme preset",
       darkToggleAria: "Toggle dark or light mode",
       menuAria: "Open navigation menu",
-      menuSoonToast: "Menu Overlay (SHEET 99) will be wired in Phase 3.",
     },
     errors: {
       notFoundBadge: "PAGE NOT FOUND",
@@ -139,8 +133,6 @@ export const UI_DICTIONARY = {
     },
   },
 } as const;
-
-export type UiDictionary = (typeof UI_DICTIONARY)["id"];
 
 interface LanguageContextValue {
   locale: Locale;

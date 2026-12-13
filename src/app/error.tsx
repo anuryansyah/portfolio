@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, RotateCcw, Terminal } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PROFILE_DATA } from "@/data/profile";
 import { useLanguage } from "@/lib/i18n";
 
@@ -75,22 +76,26 @@ export default function SystemErrorPage({ error, reset }: ErrorPageProps) {
 
         {/* Actions */}
         <div className="relative z-10 flex flex-wrap items-center justify-center gap-3.5 pt-2 md:gap-4">
-          <button
+          <Button
             type="button"
+            variant="default"
             onClick={reset}
-            className="inline-flex cursor-pointer items-center gap-2.5 border-2 border-border bg-primary px-5 py-3 font-sans text-xs font-black uppercase tracking-[0.07em] text-primary-foreground shadow-brutal transition-all hover:brightness-95 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:px-6 md:text-[13px]"
+            className="h-auto cursor-pointer gap-2.5 px-5 py-3 font-sans text-xs font-black uppercase tracking-[0.07em] shadow-brutal hover:brightness-95 md:px-6 md:text-[13px]"
           >
-            <RotateCcw className="size-4" strokeWidth={2.75} />
+            <RotateCcw strokeWidth={2.75} />
             <span>{dict.errors.tryAgain}</span>
-          </button>
+          </Button>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 border-2 border-border bg-card px-5 py-3 font-sans text-xs font-black uppercase tracking-[0.07em] text-card-foreground shadow-brutal transition-all hover:bg-muted active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:px-6 md:text-[13px]"
+          <Button
+            asChild
+            variant="outline"
+            className="h-auto gap-2.5 px-5 py-3 font-sans text-xs font-black uppercase tracking-[0.07em] shadow-brutal md:px-6 md:text-[13px]"
           >
-            <ArrowLeft className="size-4" strokeWidth={2.5} />
-            <span>{dict.errors.backHome}</span>
-          </Link>
+            <Link href="/">
+              <ArrowLeft strokeWidth={2.5} />
+              <span>{dict.errors.backHome}</span>
+            </Link>
+          </Button>
         </div>
       </div>
 

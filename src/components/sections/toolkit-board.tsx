@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Database, Layers, Wrench } from "lucide-react";
 import {
   BlockWipeHeading,
   MechanicalStamp,
@@ -13,35 +12,11 @@ import {
   type SkillCategory,
   type SkillItem,
 } from "@/data/skills";
+import { SKILL_CATEGORY_META } from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
 import { useOverlay } from "@/lib/overlay-context";
 import { cn } from "@/lib/utils";
-
-const CATEGORY_STYLE: Record<
-  SkillCategory,
-  {
-    surface: string;
-    swatch: string;
-    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  }
-> = {
-  frontend: {
-    surface: "bg-primary text-primary-foreground",
-    swatch: "bg-primary",
-    icon: Layers,
-  },
-  backend: {
-    surface: "bg-secondary text-secondary-foreground",
-    swatch: "bg-secondary",
-    icon: Database,
-  },
-  tools: {
-    surface: "bg-info text-info-foreground",
-    swatch: "bg-info",
-    icon: Wrench,
-  },
-};
 
 interface ToolkitBoardProps {
   skills?: SkillItem[];
@@ -56,6 +31,22 @@ export function ToolkitBoard({
   const { activeSkillSlug, openSkillOverlay } = useOverlay();
   const [activeCategory, setActiveCategory] =
     React.useState<SkillCategory | null>(null);
+  const [rotations, setRotations] = React.useState<number[]>(() =>
+    skills.map((_, idx) => (idx % 2 === 0 ? -1.5 : 1.5))
+  );
+
+  // Acak arah awal & besar sudut (1°, 1.5°, 2°) di client dengan arah selalu selang-seling
+  React.useEffect(() => {
+    const startSign = Math.random() < 0.5 ? -1 : 1;
+    const angles = [1, 1.5, 2];
+    setRotations(
+      skills.map((_, idx) => {
+        const sign = idx % 2 === 0 ? startSign : -startSign;
+        const angle = angles[Math.floor(Math.random() * angles.length)];
+        return sign * angle;
+      })
+    );
+  }, [skills]);
 
   const toggleCategory = (cat: SkillCategory) => {
     setActiveCategory((prev) => (prev === cat ? null : cat));
@@ -167,7 +158,7 @@ export function ToolkitBoard({
                   aria-hidden="true"
                   className={cn(
                     "size-2.5 border-2 border-border lg:size-3",
-                    CATEGORY_STYLE[item.category].swatch
+                    SKILL_CATEGORY_META[item.category].swatch
                   )}
                 />
                 <span>{item.label}</span>
@@ -186,7 +177,7 @@ export function ToolkitBoard({
           className="absolute -top-[18px] right-7 z-10 hidden border-2 border-border bg-secondary px-3.5 py-[5px] text-secondary-foreground shadow-brutal-pill sm:block"
         >
           <span className="block font-mono text-[11px] font-black uppercase leading-none tracking-[0.12em]">
-            {dict.toolkit.cornerSticker}
+            {`FULLSTACK READY • ${formatCount(skills.length)}`}
           </span>
         </PillStamp>
 
@@ -213,12 +204,14 @@ export function ToolkitBoard({
 
         {/* Dot-Grid Sticker Wall */}
         <div className="relative flex w-full flex-wrap items-center justify-center gap-2.5 bg-background bg-pattern-dot px-4 py-7 sm:px-8 sm:py-10 lg:gap-[18px] lg:p-[52px]">
-          {skills.map((skill) => {
+          {skills.map((skill, idx) => {
             const isDimmed =
               activeCategory !== null && skill.category !== activeCategory;
             const isHighlighted =
               activeCategory !== null && skill.category === activeCategory;
             const isMorphingOut = activeSkillSlug === skill.slug;
+            const stickerRotation =
+              rotations[idx] ?? (idx % 2 === 0 ? -1.5 : 1.5);
 
             return (
               <motion.button
@@ -232,7 +225,7 @@ export function ToolkitBoard({
                 animate={{
                   opacity: isMorphingOut ? 0 : isDimmed ? 0.25 : 1,
                   scale: isHighlighted ? 1.06 : 1,
-                  rotate: skill.rotation,
+                  rotate: stickerRotation,
                 }}
                 whileHover={{
                   rotate: 0,
@@ -248,7 +241,7 @@ export function ToolkitBoard({
                 className={cn(
                   "relative cursor-pointer border-2 border-border px-3 py-1.5 font-sans text-xs font-black shadow-brutal-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-[22px] lg:py-3 lg:text-[15px] lg:shadow-brutal",
                   "hover:z-10 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
-                  CATEGORY_STYLE[skill.category].surface
+                  SKILL_CATEGORY_META[skill.category].surface
                 )}
               >
                 {skill.name}
@@ -260,7 +253,7 @@ export function ToolkitBoard({
         {/* 3-Column Summary Footer Strip */}
         <div className="grid w-full grid-cols-1 border-t-2 border-border bg-card lg:grid-cols-3">
           {summaryCells.map((cell, idx) => {
-            const Icon = CATEGORY_STYLE[cell.category].icon;
+            const Icon = SKILL_CATEGORY_META[cell.category].icon;
             const isSelected = activeCategory === cell.category;
 
             return (
@@ -280,7 +273,7 @@ export function ToolkitBoard({
                     <span
                       className={cn(
                         "flex size-6 items-center justify-center border-2 border-border lg:size-7",
-                        CATEGORY_STYLE[cell.category].surface
+                        SKILL_CATEGORY_META[cell.category].surface
                       )}
                     >
                       <Icon className="size-3.5 lg:size-4" strokeWidth={2.5} />

@@ -1,0 +1,196 @@
+{
+  "$schema": "./_schemas/skills.schema.json",
+  "skills": [
+    {
+      "id": "skill-react",
+      "slug": "react-js",
+      "name": "React.js",
+      "category": "frontend",
+      "context": {
+        "id": "Fondasi utama seluruh aplikasi web enterprise, Visual Page Builder, dan design system interaktif.",
+        "en": "Core foundation across all enterprise web apps, Visual Page Builders, and interactive design systems."
+      },
+      "projectSlugs": [
+        "superbank-cms",
+        "punch-ui",
+        "ludus-event",
+        "harmone-web"
+      ]
+    },
+    {
+      "id": "skill-nextjs",
+      "slug": "next-js",
+      "name": "Next.js",
+      "category": "frontend",
+      "context": {
+        "id": "App Router, Server Components, ISR revalidation, dan arsitektur Custom Registry modern.",
+        "en": "App Router, Server Components, ISR revalidation, and modern Custom Registry architecture."
+      },
+      "projectSlugs": ["punch-ui"]
+    },
+    {
+      "id": "skill-typescript",
+      "slug": "typescript",
+      "name": "TypeScript",
+      "category": "frontend",
+      "context": {
+        "id": "End-to-end type safety dari kontrak RESTful API NestJS hingga skema komponen UI.",
+        "en": "End-to-end type safety from NestJS REST API contracts to UI component schemas."
+      },
+      "projectSlugs": [
+        "superbank-cms",
+        "punch-ui",
+        "ludus-event",
+        "harmone-web"
+      ]
+    },
+    {
+      "id": "skill-tailwind",
+      "slug": "tailwind-css",
+      "name": "Tailwind CSS",
+      "category": "frontend",
+      "context": {
+        "id": "Sistem token CSS variables, tema multi-preset, dan styling presisi tinggi tanpa CSS membengkak.",
+        "en": "CSS-variable token architecture, multi-preset theming, and high-precision utility styling."
+      },
+      "projectSlugs": ["punch-ui"]
+    },
+    {
+      "id": "skill-shadcn",
+      "slug": "shadcn-ui",
+      "name": "shadcn/ui",
+      "category": "frontend",
+      "context": {
+        "id": "Basis primitif Radix UI & arsitektur Custom Registry untuk 47+ komponen Punch UI.",
+        "en": "Radix UI primitive foundation and Custom Registry architecture powering 47+ Punch UI components."
+      },
+      "projectSlugs": ["punch-ui"]
+    },
+    {
+      "id": "skill-mui",
+      "slug": "material-ui",
+      "name": "Material UI",
+      "category": "frontend",
+      "context": {
+        "id": "Digunakan untuk aplikasi operasional kompleks di sektor manajemen event dan multi-rumah sakit.",
+        "en": "Used for dense operational dashboards across event management and multi-hospital platforms."
+      },
+      "projectSlugs": ["ludus-event", "harmone-web"]
+    },
+    {
+      "id": "skill-vite",
+      "slug": "vite",
+      "name": "Vite",
+      "category": "frontend",
+      "context": {
+        "id": "Build tool super cepat untuk SPA React skala besar dengan HMR instan.",
+        "en": "Ultra-fast build toolchain powering large-scale React SPAs with instant HMR."
+      },
+      "projectSlugs": ["ludus-event", "harmone-web"]
+    },
+    {
+      "id": "skill-nodejs",
+      "slug": "node-js",
+      "name": "Node.js",
+      "category": "backend",
+      "context": {
+        "id": "Runtime utama untuk layanan backend RESTful API, worker, dan tooling monorepo.",
+        "en": "Primary runtime for backend REST APIs, background workers, and monorepo tooling."
+      },
+      "projectSlugs": ["superbank-cms"]
+    },
+    {
+      "id": "skill-nestjs",
+      "slug": "nestjs",
+      "name": "NestJS",
+      "category": "backend",
+      "context": {
+        "id": "Framework backend modular untuk arsitektur enterprise CMS, RBAC guard, dan API terstruktur.",
+        "en": "Modular backend framework for enterprise CMS architecture, RBAC guards, and structured APIs."
+      },
+      "projectSlugs": ["superbank-cms"]
+    },
+    {
+      "id": "skill-express",
+      "slug": "express-js",
+      "name": "Express.js",
+      "category": "backend",
+      "context": {
+        "id": "Digunakan untuk microservice ringan, middleware integrasi, dan prototipe REST API di proyek enterprise.",
+        "en": "Used for lightweight microservices, integration middleware, and REST APIs on enterprise projects."
+      },
+      "projectSlugs": ["superbank-cms"]
+    },
+    {
+      "id": "skill-postgres",
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "category": "backend",
+      "context": {
+        "id": "Database relasional utama untuk Dynamic Collections, JSONB bilingual, dan skema CMS enterprise.",
+        "en": "Primary relational database for Dynamic Collections, bilingual JSONB content, and enterprise CMS schemas."
+      },
+      "projectSlugs": ["superbank-cms"]
+    },
+    {
+      "id": "skill-mysql",
+      "slug": "mysql",
+      "name": "MySQL",
+      "category": "backend",
+      "context": {
+        "id": "Digunakan pada sistem informasi operasional dan integrasi database transaksional.",
+        "en": "Used across operational information systems and transactional databases."
+      },
+      "projectSlugs": []
+    },
+    {
+      "id": "skill-mongodb",
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "backend",
+      "context": {
+        "id": "Digunakan untuk penyimpanan dokumen skema dinamis dan log aktivitas pada layanan web internal.",
+        "en": "Used for flexible document schemas and activity logging in internal web services."
+      },
+      "projectSlugs": []
+    },
+    {
+      "id": "skill-git",
+      "slug": "git-gitlab",
+      "name": "Git & GitLab",
+      "category": "tools",
+      "context": {
+        "id": "Workflow branching tim enterprise, code review MR, dan otomasi pipeline CI/CD.",
+        "en": "Enterprise team branching workflows, merge request reviews, and CI/CD pipeline automation."
+      },
+      "projectSlugs": [
+        "superbank-cms",
+        "punch-ui",
+        "ludus-event",
+        "harmone-web"
+      ]
+    },
+    {
+      "id": "skill-postman",
+      "slug": "postman",
+      "name": "Postman",
+      "category": "tools",
+      "context": {
+        "id": "Dokumentasi koleksi endpoint, pengujian kontrak REST API, dan validasi skenario RBAC lintas environment.",
+        "en": "API collection documentation, REST contract testing, and RBAC validation across environments."
+      },
+      "projectSlugs": ["superbank-cms"]
+    },
+    {
+      "id": "skill-figma-wonder",
+      "slug": "figma-wonder",
+      "name": "Figma & Wonder",
+      "category": "tools",
+      "context": {
+        "id": "Eksplorasi sistem desain, prototipe 16 artboard responsif Light/Dark, hingga handoff token 1:1 ke kode.",
+        "en": "Design system exploration, 16-artboard Light/Dark responsive prototyping, and 1:1 token handoff to code."
+      },
+      "projectSlugs": ["punch-ui"]
+    }
+  ]
+}

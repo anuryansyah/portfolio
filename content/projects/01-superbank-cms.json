@@ -1,0 +1,91 @@
+{
+  "$schema": "../_schemas/project.schema.json",
+  "hidden": true,
+  "slug": "superbank-cms",
+  "number": "01",
+  "category": {
+    "id": "Enterprise CMS & Web Builder",
+    "en": "Enterprise CMS & Web Builder"
+  },
+  "period": "OKT 2026 — KINI",
+  "role": "Fullstack Developer",
+  "sector": "Digital Banking / Fintech",
+  "architecture": "Monorepo • Visual Editor • SSR/SSG Publisher",
+  "title": {
+    "id": "Superbank Enterprise CMS & Visual Page Builder",
+    "en": "Superbank Enterprise CMS & Visual Page Builder"
+  },
+  "summary": {
+    "id": "Platform CMS enterprise berbasis monorepo untuk perbankan digital dengan Visual Editor drag-and-drop, manajemen konten multibahasa (ID/EN), dynamic collections, tata kelola persetujuan Four-Eyes + RBAC granular, serta pipeline publikasi statis SSR/SSG ke FTPS.",
+    "en": "An enterprise monorepo CMS platform for digital banking featuring a drag-and-drop Visual Editor, bilingual (ID/EN) content management, schema-driven collections, Four-Eyes approval workflow with granular RBAC, and an SSR/SSG static publishing pipeline to FTPS."
+  },
+  "stickerLabel": "PAGE BUILDER",
+  "accentToken": "success",
+  "stack": ["React.js", "TypeScript", "NestJS", "PostgreSQL", "Monorepo"],
+  "screenshots": [
+    { "label": "01 / VISUAL EDITOR", "src": "" },
+    { "label": "02 / LIVE PREVIEW", "src": "" },
+    { "label": "03 / DYNAMIC COLLECTIONS", "src": "" },
+    { "label": "04 / RBAC PANEL", "src": "" }
+  ],
+  "secondaryCtaLabel": "Preview",
+  "caseStudy": {
+    "challengeTitle": {
+      "id": "Publikasi Landing Page Perbankan yang Terlalu Bergantung pada Rilis Teknis",
+      "en": "Banking Landing Page Releases Bottlenecked by Engineering Cycles"
+    },
+    "challengeBody": {
+      "id": "Tim konten dan produk membutuhkan perubahan halaman kampanye serta struktur data dinamis dengan cepat, namun tetap mematuhi standar desain korporat, responsivitas lintas perangkat, dan kontrol persetujuan berlapis.",
+      "en": "Content and product teams needed to ship campaign pages and dynamic structured data rapidly while preserving strict corporate design fidelity, cross-device responsiveness, and multi-role approval governance."
+    },
+    "solutions": [
+      {
+        "num": "01",
+        "title": {
+          "id": "Engine Canvas Drag-and-Drop & Paritas Live Preview",
+          "en": "Drag-and-Drop Canvas Engine & Live Preview Parity"
+        },
+        "desc": {
+          "id": "Merancang arsitektur block schema berbasis TypeScript dengan live renderer bersama dalam monorepo sehingga tampilan editor identik 1:1 dengan hasil produksi.",
+          "en": "Designed a shared TypeScript block-schema and live renderer package inside the monorepo so the editor canvas matches production output 1:1."
+        }
+      },
+      {
+        "num": "02",
+        "title": {
+          "id": "Dynamic Collections & Filter Query Engine",
+          "en": "Dynamic Collections & Filter Query Engine"
+        },
+        "desc": {
+          "id": "Membangun modul koleksi konten fleksibel dengan relasi PostgreSQL dan builder filter dinamis untuk menampilkan katalog promo, cabang, serta artikel secara otomatis.",
+          "en": "Built flexible content collections backed by PostgreSQL with a dynamic filter engine to bind promos, branches, and articles automatically."
+        }
+      },
+      {
+        "num": "03",
+        "title": {
+          "id": "Kontrol Akses RBAC & Audit Workflow",
+          "en": "Granular RBAC & Publishing Audit Workflow"
+        },
+        "desc": {
+          "id": "Mengimplementasikan guard NestJS untuk pemisahan peran editor, reviewer, dan publisher lengkap dengan riwayat versi halaman.",
+          "en": "Implemented NestJS role guards separating editors, reviewers, and publishers alongside page version history."
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "id": "Memangkas waktu publikasi halaman kampanye baru dari hitungan hari menjadi hitungan menit.",
+        "en": "Cut new campaign page turnaround from days down to minutes."
+      },
+      {
+        "id": "Menghilangkan ketidaksesuaian visual antara draft editor dan situs live berkat shared renderer.",
+        "en": "Eliminated visual drift between editor drafts and production via shared rendering packages."
+      },
+      {
+        "id": "Memperkuat tata kelola konten perbankan lewat kontrol akses RBAC yang terukur.",
+        "en": "Strengthened banking content governance through auditable RBAC workflows."
+      }
+    ]
+  }
+}

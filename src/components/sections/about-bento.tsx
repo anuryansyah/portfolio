@@ -9,6 +9,7 @@ import {
   PillStamp,
 } from "@/components/motion/mechanical-reveal";
 import { CraftCodeCard } from "@/components/sections/craft-code-card";
+import { Button } from "@/components/ui/button";
 import { PROFILE_DATA, type ProfileData } from "@/data/profile";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
@@ -97,15 +98,15 @@ export function AboutBento({ profile = PROFILE_DATA }: AboutBentoProps) {
           </div>
 
           <div className="flex items-center gap-3.5 pt-1">
-            <a
-              href={profile.cvPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 border-2 border-border bg-primary px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.08em] text-primary-foreground shadow-brutal transition-all hover:brightness-95 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-[22px] lg:py-[13px] lg:text-[13px]"
+            <Button
+              asChild
+              className="h-auto w-fit px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.08em] shadow-brutal hover:brightness-95 lg:px-[22px] lg:py-[13px] lg:text-[13px] [&_svg]:size-3.5 lg:[&_svg]:size-4"
             >
-              <Download className="size-3.5 lg:size-4" strokeWidth={2.75} />
-              <span>{dict.about.ctaCv}</span>
-            </a>
+              <a href={t(profile.cvPdfUrl)} download>
+                <Download strokeWidth={2.75} />
+                <span>{dict.about.ctaCv}</span>
+              </a>
+            </Button>
           </div>
         </MechanicalStamp>
 
