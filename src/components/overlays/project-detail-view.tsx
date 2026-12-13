@@ -11,22 +11,16 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PROFILE_DATA } from "@/data/profile";
-import {
-  PROJECTS_DATA,
-  type ProjectAccentToken,
-  type ProjectItem,
-} from "@/data/projects";
+import type { ProjectItem } from "@/data/projects";
+import { PROJECT_ACCENT_SURFACE } from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
+import { useOverlay } from "@/lib/overlay-context";
+import { useProjects } from "@/lib/projects-context";
 import { cn } from "@/lib/utils";
-
-const ACCENT_SURFACE: Record<ProjectAccentToken, string> = {
-  primary: "bg-primary text-primary-foreground",
-  secondary: "bg-secondary text-secondary-foreground",
-  info: "bg-info text-info-foreground",
-  success: "bg-success text-success-foreground",
-};
 
 interface ProjectDetailViewProps {
   project: ProjectItem;
@@ -45,12 +39,16 @@ export function ProjectDetailView({
 }: ProjectDetailViewProps) {
   const router = useRouter();
   const { locale, t } = useLanguage();
+  const { menuOpen, activeSkillSlug } = useOverlay();
+  const projects = useProjects();
   const [activeShotIdx, setActiveShotIdx] = React.useState(0);
   const useShared = MOTION_CONFIG.sharedLayoutProjectModal && !disableSharedLayout;
 
-  const currentIdx = PROJECTS_DATA.findIndex((p) => p.slug === project.slug);
+  const currentIdx = projects.findIndex((p) => p.slug === project.slug);
   const nextProject =
-    PROJECTS_DATA[(currentIdx + 1) % PROJECTS_DATA.length] ?? PROJECTS_DATA[0];
+    projects.length > 1
+      ? projects[(currentIdx + 1) % projects.length] ?? projects[0]
+      : null;
 
   React.useEffect(() => {
     setActiveShotIdx(0);
@@ -71,8 +69,10 @@ export function ProjectDetailView({
     router.push("/");
   }, [isModal, onClose, router]);
 
-  // ESC closes the detail view
+  // ESC hanya ditangani lokal pada halaman standalone `/projects/[slug]` ketika tidak ada overlay aktif
+  // (dalam mode modal, ESC sudah ditangani satu pintu oleh GlobalShortcuts)
   React.useEffect(() => {
+    if (isModal || menuOpen || activeSkillSlug) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -81,9 +81,10 @@ export function ProjectDetailView({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleClose]);
+  }, [isModal, menuOpen, activeSkillSlug, handleClose]);
 
   const handleNextProject = () => {
+    if (!nextProject) return;
     if (onSelectNext) {
       onSelectNext(nextProject.slug);
       return;
@@ -112,28 +113,49 @@ export function ProjectDetailView({
         </div>
 
         <div className="flex shrink-0 items-center gap-2.5 lg:gap-3">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border-2 border-border bg-primary px-3 py-2 font-sans text-[11px] font-black uppercase tracking-[0.06em] text-primary-foreground shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:px-4 lg:py-[9px] lg:text-xs"
+          {project.liveUrl ? (
+            <Button
+              asChild
+              variant="default"
+              className="h-auto gap-1.5 px-3 py-2 font-sans text-[11px] font-black uppercase tracking-[0.06em] shadow-brutal-pill hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] lg:px-4 lg:py-[9px] lg:text-xs [&_svg]:size-3.5"
             >
-              <span className="hidden sm:inline">LIVE PREVIEW</span>
-              <span className="sm:hidden">LIVE</span>
-              <ArrowUpRight className="size-3.5" strokeWidth={2.75} />
-            </a>
-          )}
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="hidden sm:inline">LIVE PREVIEW</span>
+                <span className="sm:hidden">LIVE</span>
+                <ArrowUpRight strokeWidth={2.75} />
+              </a>
+            </Button>
+          ) : project.repoUrl ? (
+            <Button
+              asChild
+              variant="default"
+              className="h-auto gap-1.5 px-3 py-2 font-sans text-[11px] font-black uppercase tracking-[0.06em] shadow-brutal-pill hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] lg:px-4 lg:py-[9px] lg:text-xs [&_svg]:size-3.5"
+            >
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GITHUB</span>
+                <ArrowUpRight strokeWidth={2.75} />
+              </a>
+            </Button>
+          ) : null}
 
-          <button
+          <Button
             type="button"
+            variant="secondary"
             onClick={handleClose}
             aria-label={locale === "en" ? "Close project detail" : "Tutup detail proyek"}
-            className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-border bg-secondary px-3 py-2 font-mono text-[11px] font-black uppercase text-secondary-foreground shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:py-[9px]"
+            className="h-auto cursor-pointer gap-1.5 px-3 py-2 font-mono text-[11px] font-black uppercase shadow-brutal-pill hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] lg:py-[9px]"
           >
             <span>ESC</span>
-            <X className="size-4" strokeWidth={3} />
-          </button>
+            <X strokeWidth={3} />
+          </Button>
         </div>
       </header>
 
@@ -141,7 +163,7 @@ export function ProjectDetailView({
       <section
         className={cn(
           "relative flex w-full flex-col items-center gap-5 border-b-2 border-border bg-pattern-hatch px-5 py-8 md:px-10 md:py-12 lg:gap-6 lg:px-16 lg:py-14",
-          ACCENT_SURFACE[project.accentToken]
+          PROJECT_ACCENT_SURFACE[project.accentToken]
         )}
       >
         {/* Main Full-Width Screenshot Frame (shared layoutId) */}
@@ -228,14 +250,18 @@ export function ProjectDetailView({
               transition={{ type: "spring", stiffness: 360, damping: 32 }}
               className={cn(
                 "inline-block border-2 border-border px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]",
-                ACCENT_SURFACE[project.accentToken]
+                PROJECT_ACCENT_SURFACE[project.accentToken]
               )}
             >
               {`${project.number} // ${t(project.category)}`}
             </motion.span>
-            <span className="inline-block border-2 border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-muted-foreground">
+            <motion.span
+              layoutId={useShared ? `project-period-${project.slug}` : undefined}
+              transition={{ type: "spring", stiffness: 360, damping: 32 }}
+              className="inline-block border-2 border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-muted-foreground"
+            >
               {project.period}
-            </span>
+            </motion.span>
           </div>
 
           <motion.h1
@@ -278,9 +304,13 @@ export function ProjectDetailView({
         <div className="relative z-10 flex flex-col gap-8 lg:col-span-7 lg:gap-9">
           {/* 01 // TANTANGAN */}
           <div className="flex flex-col gap-3 border-2 border-border bg-card p-5 shadow-brutal-lg lg:p-7">
-            <span className="inline-flex self-start border-2 border-border bg-muted px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-foreground">
+            <Badge
+              variant="muted"
+              noShadow
+              className="self-start px-2.5 py-1 font-mono text-[11px] font-black tracking-[0.12em] text-foreground"
+            >
               {locale === "en" ? "01 // THE CHALLENGE" : "01 // TANTANGAN"}
-            </span>
+            </Badge>
             <h2 className="font-sans text-xl font-black leading-[1.15] text-foreground lg:text-[26px]">
               {t(project.caseStudy.challengeTitle)}
             </h2>
@@ -291,11 +321,15 @@ export function ProjectDetailView({
 
           {/* 02 // SOLUSI & EKSEKUSI */}
           <div className="flex flex-col gap-4 lg:gap-[18px]">
-            <span className="inline-flex self-start border-2 border-border bg-primary px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-primary-foreground">
+            <Badge
+              variant="default"
+              noShadow
+              className="self-start px-2.5 py-1 font-mono text-[11px] font-black tracking-[0.12em]"
+            >
               {locale === "en"
                 ? "02 // SOLUTION & EXECUTION"
                 : "02 // SOLUSI & EKSEKUSI"}
-            </span>
+            </Badge>
 
             {project.caseStudy.solutions.map((step) => (
               <div
@@ -358,12 +392,13 @@ export function ProjectDetailView({
 
             <div className="flex flex-wrap gap-2">
               {project.stack.map((tech) => (
-                <span
+                <Badge
                   key={tech}
-                  className="inline-block border-2 border-border bg-muted px-3 py-1.5 font-sans text-xs font-black text-foreground shadow-brutal-sm"
+                  variant="muted"
+                  className="px-3 py-1.5 font-sans text-xs font-black normal-case tracking-normal text-foreground shadow-brutal-sm"
                 >
                   {tech}
-                </span>
+                </Badge>
               ))}
             </div>
           </div>
@@ -374,22 +409,25 @@ export function ProjectDetailView({
       <footer className="flex h-20 w-full shrink-0 items-center justify-between border-t-2 border-border bg-card px-5 lg:h-[92px] lg:px-16">
         <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground lg:text-xs">
           {locale === "en"
-            ? `PROJECT ${project.number} / ${String(PROJECTS_DATA.length).padStart(2, "0")}`
-            : `PROYEK ${project.number} / ${String(PROJECTS_DATA.length).padStart(2, "0")}`}
+            ? `PROJECT ${project.number} / ${String(projects.length).padStart(2, "0")}`
+            : `PROYEK ${project.number} / ${String(projects.length).padStart(2, "0")}`}
         </span>
 
-        <button
-          type="button"
-          onClick={handleNextProject}
-          className="inline-flex cursor-pointer items-center gap-2.5 border-2 border-border bg-secondary px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] text-secondary-foreground shadow-brutal transition-all hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none lg:gap-3 lg:px-[22px] lg:py-[13px] lg:text-[13px]"
-        >
-          <span className="max-w-[200px] truncate sm:max-w-none">
-            {locale === "en"
-              ? `NEXT: ${nextProject.number} // ${t(nextProject.title)}`
-              : `BERIKUTNYA: ${nextProject.number} // ${t(nextProject.title)}`}
-          </span>
-          <ArrowRight className="size-4 shrink-0" strokeWidth={2.75} />
-        </button>
+        {nextProject && (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleNextProject}
+            className="h-auto cursor-pointer gap-2.5 px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] lg:gap-3 lg:px-[22px] lg:py-[13px] lg:text-[13px]"
+          >
+            <span className="max-w-[200px] truncate sm:max-w-none">
+              {locale === "en"
+                ? `NEXT: ${nextProject.number} // ${t(nextProject.title)}`
+                : `BERIKUTNYA: ${nextProject.number} // ${t(nextProject.title)}`}
+            </span>
+            <ArrowRight strokeWidth={2.75} />
+          </Button>
+        )}
       </footer>
     </div>
   );

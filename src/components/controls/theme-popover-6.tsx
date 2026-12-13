@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Palette } from "lucide-react";
+import { Kbd } from "@/components/ui/kbd";
 import {
   Popover,
   PopoverContent,
@@ -64,9 +65,9 @@ export function ThemePopover6({
           <span className="font-mono text-[11px] font-black uppercase tracking-[0.12em] text-muted-foreground">
             {dict.controls.themesTitle}
           </span>
-          <span className="border-2 border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-bold">
+          <Kbd variant="muted" size="sm" noShadow>
             [T]
-          </span>
+          </Kbd>
         </div>
 
         <div className="grid grid-cols-1 gap-1.5">

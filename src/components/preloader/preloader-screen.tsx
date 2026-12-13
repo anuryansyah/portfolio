@@ -4,6 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Terminal } from "lucide-react";
+import { PROFILE_DATA } from "@/data/profile";
 import { MOTION_CONFIG, type PreloaderMode } from "@/lib/motion-config";
 import { useOverlay } from "@/lib/overlay-context";
 
@@ -12,7 +13,7 @@ const STATUS_LINES = [
   "LOADING MODULES: [HERO, MARQUEE]…",
   "LOADING MODULES: [HERO, WORKS, TOOLKIT]…",
   "LOADING MODULES: [HERO, WORKS, TOOLKIT, MOTION]…",
-  "SYSTEM READY: [06 SHEETS ONLINE]",
+  `SYSTEM READY: [${PROFILE_DATA.sheetsLabel} ONLINE]`,
 ];
 
 interface PreloaderScreenProps {
@@ -26,12 +27,14 @@ export function PreloaderScreen({
 }: PreloaderScreenProps) {
   const pathname = usePathname();
   const { markPreloaderDone } = useOverlay();
-  const shouldShowOnRoute = enabled && pathname === "/";
-  const [visible, setVisible] = React.useState(shouldShowOnRoute);
+  const [shouldPlayOnInitialLoad] = React.useState(
+    () => enabled && pathname === "/"
+  );
+  const [visible, setVisible] = React.useState(shouldPlayOnInitialLoad);
   const [progress, setProgress] = React.useState(0);
 
   React.useEffect(() => {
-    if (!shouldShowOnRoute || typeof window === "undefined") {
+    if (!shouldPlayOnInitialLoad || typeof window === "undefined") {
       setVisible(false);
       markPreloaderDone();
       return;
@@ -64,7 +67,7 @@ export function PreloaderScreen({
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [shouldShowOnRoute, markPreloaderDone]);
+  }, [shouldPlayOnInitialLoad, markPreloaderDone]);
 
   const filledSegments = Math.min(10, Math.round(progress / 10));
   const paddedProgress = String(progress).padStart(3, "0");
@@ -142,13 +145,15 @@ export function PreloaderScreen({
         <div className="flex items-end gap-2 md:gap-3">
           <div className="size-[18px] shrink-0 border-b-2 border-l-2 border-white md:size-[22px]" />
           <span className="pb-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-neutral-300 md:pb-1 md:text-[11px] md:tracking-[0.14em]">
-            <span className="md:hidden">EST. 2026</span>
-            <span className="hidden md:inline">EST. 2026 — BANDUNG, ID</span>
+            <span className="md:hidden">
+              {PROFILE_DATA.estLabel.split("—")[0]?.trim() || PROFILE_DATA.estLabel}
+            </span>
+            <span className="hidden md:inline">{PROFILE_DATA.estLabel}</span>
           </span>
         </div>
         <div className="flex items-end gap-2 md:gap-3">
           <span className="pb-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-secondary md:pb-1 md:text-[11px] md:tracking-[0.14em]">
-            06 SHEETS READY
+            {`${PROFILE_DATA.sheetsLabel} READY`}
           </span>
           <div className="size-[18px] shrink-0 border-b-2 border-r-2 border-white md:size-[22px]" />
         </div>

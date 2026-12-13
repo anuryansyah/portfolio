@@ -1,0 +1,90 @@
+{
+  "$schema": "../_schemas/project.schema.json",
+  "slug": "ludus-event",
+  "number": "03",
+  "category": {
+    "id": "Platform Manajemen Event & Turnamen Olahraga",
+    "en": "Sports Event & Tournament Management Platform"
+  },
+  "period": "MAR 2026 — KINI",
+  "role": "Frontend Developer",
+  "sector": "Sports Tech · Event Management",
+  "architecture": "Modular SPA · Tournament · Ticketing",
+  "title": {
+    "id": "Ludus Event — Platform Manajemen Event & Turnamen Olahraga",
+    "en": "Ludus Event — Sports Event & Tournament Management Platform"
+  },
+  "summary": {
+    "id": "Platform web manajemen event dan turnamen olahraga berbasis multi-role yang menyatukan portal publik, pendaftaran dan pembayaran peserta, verifikasi QR di lapangan, manajemen bracket interaktif, hingga penjadwalan pertandingan dalam satu ekosistem.",
+    "en": "A multi-role sports event and tournament management web platform unifying a public discovery portal, participant registration and payment tracking, on-site QR verification, interactive bracket management, and match scheduling in one ecosystem."
+  },
+  "stickerLabel": "Live Bracket · QR Verify",
+  "accentToken": "warning",
+  "stack": ["React.js", "TypeScript", "Material UI", "Vite"],
+  "screenshots": [
+    { "label": "01 / Public Event Portal & Discovery", "src": "" },
+    { "label": "02 / Event & Card/Certificate Builder", "src": "" },
+    { "label": "03 / Interactive Bracket & Match Schedule", "src": "" },
+    { "label": "04 / QR Verification & Multi-Role Dashboard", "src": "" }
+  ],
+  "secondaryCtaLabel": "Preview",
+  "caseStudy": {
+    "challengeTitle": {
+      "id": "Menyatukan Registrasi Atlet, Bagan Pertandingan, dan Operasional Lapangan",
+      "en": "Unifying Athlete Registration, Live Brackets, and On-Site Operations"
+    },
+    "challengeBody": {
+      "id": "Penyelenggara turnamen sebelumnya terpaksa menggabungkan spreadsheet terpisah, generator bagan manual, dan cetak kartu peserta konvensional yang rawan kesalahan saat hari-H.",
+      "en": "Tournament organizers previously stitched together spreadsheets, manual bracket tools, and static badge templates that caused bottlenecks on event day."
+    },
+    "solutions": [
+      {
+        "num": "01",
+        "title": {
+          "id": "Bracket Eliminasi Interaktif Drag-and-Drop",
+          "en": "Interactive Drag-and-Drop Elimination Brackets"
+        },
+        "desc": {
+          "id": "Membangun editor bagan turnamen untuk seeding peserta, pembaruan skor real-time, serta visualisasi jalur babak gugur secara jelas.",
+          "en": "Built an interactive tournament bracket editor for participant seeding, real-time score progression, and clear knockout visualization."
+        }
+      },
+      {
+        "num": "02",
+        "title": {
+          "id": "QR Scanner Verifikasi & Portal Multi-Peran",
+          "en": "QR Check-In Verification & Multi-Role Portals"
+        },
+        "desc": {
+          "id": "Menyediakan alur terpisah untuk publik, manajer tim, atlet, dan panitia lapangan dengan pemindaian QR cepat di pintu masuk.",
+          "en": "Delivered tailored workflows for public attendees, team managers, athletes, and on-site staff with rapid QR check-in scanning."
+        }
+      },
+      {
+        "num": "03",
+        "title": {
+          "id": "Editor Template ID Card & Sertifikat Otomatis",
+          "en": "Automated ID Card & Certificate Template Editor"
+        },
+        "desc": {
+          "id": "Memungkinkan panitia menyusun tata letak kartu peserta dan sertifikat dengan binding data atlet siap cetak massal.",
+          "en": "Enabled organizers to design custom badge and certificate layouts with automatic athlete data binding for bulk export."
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "id": "Mempercepat proses check-in dan validasi atlet di lokasi acara secara signifikan.",
+        "en": "Significantly accelerated on-site athlete check-in and verification."
+      },
+      {
+        "id": "Mengurangi kesalahan seeding dan distribusi sertifikat melalui otomatisasi data terpusat.",
+        "en": "Reduced seeding and certificate errors through centralized data automation."
+      },
+      {
+        "id": "Menyatukan portal publik, transaksi pembayaran, dan kendali panitia dalam satu ekosistem.",
+        "en": "Unified public ticketing, payment tracking, and organizer controls in one ecosystem."
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { AppProviders } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
+import { getProjects } from "@/data/projects.server";
 import { DEFAULT_THEME } from "@/lib/themes";
 import "@/styles/globals.css";
 import "@/styles/themes.css";
@@ -48,6 +49,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const projects = getProjects();
+
   return (
     <html
       lang="id"
@@ -59,7 +62,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <AppProviders>
+        <AppProviders projects={projects}>
           {children}
           <Toaster />
         </AppProviders>

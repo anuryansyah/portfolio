@@ -3,12 +3,14 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { ProjectDetailView } from "@/components/overlays/project-detail-view";
-import { PROJECTS_DATA, type ProjectItem } from "@/data/projects";
+import type { ProjectItem } from "@/data/projects";
 import { useOverlay } from "@/lib/overlay-context";
+import { useProjects } from "@/lib/projects-context";
 
 export function ProjectDetailModal() {
   const { activeProjectSlug, closeProjectModal, replaceProjectModal } =
     useOverlay();
+  const projects = useProjects();
   const activeSheetRef = React.useRef<HTMLDivElement | null>(null);
   const prevSnapshotRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -19,8 +21,8 @@ export function ProjectDetailModal() {
   const [isNextSliding, setIsNextSliding] = React.useState(false);
 
   const project = React.useMemo(
-    () => PROJECTS_DATA.find((item) => item.slug === activeProjectSlug) ?? null,
-    [activeProjectSlug]
+    () => projects.find((item) => item.slug === activeProjectSlug) ?? null,
+    [projects, activeProjectSlug]
   );
 
   // Reset snapshot ketika modal ditutup

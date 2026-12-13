@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio Project Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "category",
+    "period",
+    "role",
+    "sector",
+    "architecture",
+    "title",
+    "summary",
+    "stickerLabel",
+    "accentToken",
+    "stack",
+    "screenshots",
+    "caseStudy"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL slug proyek, mis. punch-ui"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set true untuk menyembunyikan proyek dari portfolio tanpa menghapus file JSON-nya"
+    },
+    "number": {
+      "type": "string",
+      "pattern": "^[0-9]{2}$",
+      "description": "Opsional — otomatis diisi berdasarkan urutan nama file (01, 02, 03, ...)"
+    },
+    "category": { "$ref": "#/$defs/localizedText" },
+    "period": { "type": "string", "description": "Periode pengerjaan, mis. OKT 2026 — KINI" },
+    "role": { "type": "string" },
+    "sector": { "type": "string" },
+    "architecture": { "type": "string" },
+    "title": { "$ref": "#/$defs/localizedText" },
+    "summary": { "$ref": "#/$defs/localizedText" },
+    "stickerLabel": { "type": "string", "description": "Teks stiker pojok kanan atas pada visual proyek" },
+    "accentToken": {
+      "type": "string",
+      "enum": ["primary", "secondary", "info", "success", "warning", "danger"]
+    },
+    "stack": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "screenshots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "src"],
+        "properties": {
+          "label": { "type": "string" },
+          "src": {
+            "type": "string",
+            "description": "Path relatif dari public/, mis. /projects/punch-ui/01-overview.webp (kosongkan jika belum ada gambar)"
+          }
+        }
+      }
+    },
+    "liveUrl": { "type": "string" },
+    "repoUrl": { "type": "string" },
+    "secondaryCtaLabel": {
+      "type": "string",
+      "enum": ["Live Demo", "Preview"]
+    },
+    "caseStudy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["challengeTitle", "challengeBody", "solutions", "impacts"],
+      "properties": {
+        "challengeTitle": { "$ref": "#/$defs/localizedText" },
+        "challengeBody": { "$ref": "#/$defs/localizedText" },
+        "solutions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["num", "title", "desc"],
+            "properties": {
+              "num": { "type": "string" },
+              "title": { "$ref": "#/$defs/localizedText" },
+              "desc": { "$ref": "#/$defs/localizedText" }
+            }
+          }
+        },
+        "impacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/localizedText" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "en"],
+      "properties": {
+        "id": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    }
+  }
+}

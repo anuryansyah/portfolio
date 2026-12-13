@@ -1,22 +1,17 @@
 "use client";
 
 import * as React from "react";
-import {
-  Check,
-  Copy,
-  Download,
-  Github,
-  Linkedin,
-  MessageCircle,
-} from "lucide-react";
+import { Check, Copy, Send } from "lucide-react";
 import { GeometricConfetti } from "@/components/motion/geometric-confetti";
 import {
   BlockWipeHeading,
   MechanicalStamp,
   PillStamp,
 } from "@/components/motion/mechanical-reveal";
+import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { PROFILE_DATA, type ProfileData } from "@/data/profile";
+import { getSocialLinks } from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -49,32 +44,11 @@ export function ContactCta({ profile = PROFILE_DATA }: ContactCtaProps) {
     window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const socialButtons = [
-    {
-      label: "GitHub",
-      href: profile.githubUrl,
-      icon: Github,
-      style: "bg-brand-github text-white",
-    },
-    {
-      label: "LinkedIn",
-      href: profile.linkedinUrl,
-      icon: Linkedin,
-      style: "bg-brand-linkedin text-white",
-    },
-    {
-      label: "WhatsApp",
-      href: profile.whatsappUrl,
-      icon: MessageCircle,
-      style: "bg-brand-whatsapp text-black",
-    },
-    {
-      label: dict.contact.downloadCv,
-      href: profile.cvPdfUrl,
-      icon: Download,
-      style: "bg-primary text-primary-foreground",
-    },
-  ];
+  const socialButtons = getSocialLinks(
+    profile,
+    t(profile.cvPdfUrl),
+    dict.contact.downloadCv
+  );
 
   return (
     <section
@@ -107,52 +81,78 @@ export function ContactCta({ profile = PROFILE_DATA }: ContactCtaProps) {
           {t(profile.contactLead)}
         </p>
 
-        {/* One-Click Copy Email Bar */}
-        <div className="flex w-full max-w-[660px] flex-col items-center gap-2.5 border-2 border-border bg-background p-3 shadow-brutal sm:w-auto sm:flex-row sm:gap-4 sm:py-3 sm:pl-6 sm:pr-3 sm:shadow-brutal-lg">
-          <span className="break-all font-sans text-[13px] font-black text-foreground sm:text-lg lg:text-[22px]">
-            {profile.email}
-          </span>
+        {/* Email Bar + Social Row — lebar disamakan (shared width wrapper) */}
+        <div className="flex w-full flex-col items-stretch gap-5 sm:w-fit lg:gap-7">
+          {/* One-Click Copy Email Bar */}
+          <div className="flex w-full flex-col items-center gap-2.5 border-2 border-border bg-background p-3 shadow-brutal sm:flex-row sm:justify-between sm:gap-4 sm:py-3 sm:pl-6 sm:pr-3 sm:shadow-brutal-lg">
+            <span className="break-all font-sans text-[13px] font-black text-foreground sm:text-lg lg:text-[22px]">
+              {profile.email}
+            </span>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className={cn(
-              "relative inline-flex w-full cursor-pointer items-center justify-center gap-2 border-2 border-border px-5 py-2.5 font-mono text-xs font-black uppercase tracking-[0.08em] shadow-brutal-pill transition-all active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-auto sm:py-3",
-              copied
-                ? "bg-success text-success-foreground"
-                : "bg-secondary text-secondary-foreground hover:brightness-95"
-            )}
-          >
-            <GeometricConfetti burstKey={confettiBurst} />
-            {copied ? (
-              <Check className="size-3.5 sm:size-4" strokeWidth={2.75} />
-            ) : (
-              <Copy className="size-3.5 sm:size-4" strokeWidth={2.5} />
-            )}
-            <span>{copied ? dict.contact.copied : dict.contact.copy}</span>
-          </button>
-        </div>
+            <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+              <Button
+                asChild
+                variant="default"
+                size="icon"
+                className="size-10 cursor-pointer shadow-brutal-pill hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] sm:size-12 [&_svg]:size-4 sm:[&_svg]:size-5"
+              >
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label={`Email ${profile.email}`}
+                  title={`Email ${profile.email}`}
+                >
+                  <Send strokeWidth={2.5} />
+                </a>
+              </Button>
 
-        {/* 4 Brand Social & CV Buttons */}
-        <div className="grid w-full grid-cols-2 gap-2.5 pt-1 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3.5 sm:pt-2">
-          {socialButtons.map((item) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Button
+                type="button"
+                variant={copied ? "success" : "secondary"}
+                size="icon"
+                onClick={handleCopyEmail}
+                aria-label={copied ? dict.contact.copied : dict.contact.copy}
+                title={copied ? dict.contact.copied : dict.contact.copy}
                 className={cn(
-                  "inline-flex items-center justify-center gap-2 border-2 border-border px-3 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5 sm:py-3 sm:shadow-brutal",
-                  item.style
+                  "relative size-10 cursor-pointer shadow-brutal-pill active:translate-x-[3px] active:translate-y-[3px] sm:size-12 [&_svg]:size-4 sm:[&_svg]:size-5",
+                  !copied && "hover:brightness-95"
                 )}
               >
-                <Icon className="size-3.5 shrink-0 sm:size-4" strokeWidth={2.5} />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
+                <GeometricConfetti burstKey={confettiBurst} />
+                {copied ? (
+                  <Check strokeWidth={2.75} />
+                ) : (
+                  <Copy strokeWidth={2.5} />
+                )}
+              </Button>
+            </div>
+          </div>
+
+          {/* 4 Brand Social & CV Buttons */}
+          <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:gap-3.5">
+            {socialButtons.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Button
+                  key={item.label}
+                  asChild
+                  className={cn(
+                    "h-auto px-3 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal-pill hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] sm:flex-1 sm:px-5 sm:py-3 sm:shadow-brutal [&_svg]:size-3.5 sm:[&_svg]:size-4",
+                    item.style
+                  )}
+                >
+                  <a
+                    href={item.href}
+                    download={item.download ? true : undefined}
+                    target={item.download ? undefined : "_blank"}
+                    rel={item.download ? undefined : "noopener noreferrer"}
+                  >
+                    <Icon strokeWidth={2.5} />
+                    <span>{item.label}</span>
+                  </a>
+                </Button>
+              );
+            })}
+          </div>
         </div>
       </MechanicalStamp>
     </section>

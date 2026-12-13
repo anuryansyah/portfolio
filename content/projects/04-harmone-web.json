@@ -1,0 +1,89 @@
+{
+  "$schema": "../_schemas/project.schema.json",
+  "slug": "harmone-web",
+  "number": "04",
+  "category": {
+    "id": "Sistem Operasional Rumah Sakit",
+    "en": "Hospital Operations System"
+  },
+  "period": "AGU — DES 2025",
+  "role": "Frontend Developer",
+  "sector": "Healthcare Operations",
+  "architecture": "Modular SPA · Multi-Hospital · RBAC",
+  "title": {
+    "id": "Harmone Web — Manajemen Operasional & Aset RS",
+    "en": "Harmone Web — Hospital Ops & Assets Management"
+  },
+  "summary": {
+    "id": "Aplikasi web enterprise untuk mengelola operasional General Affair multi-rumah sakit di 9 divisi penunjang, dilengkapi Dynamic Form Builder drag-and-drop, Report Builder berbasis Excel, manajemen aset dengan QR Code, penjadwalan shift, serta alur persetujuan laporan berjenjang.",
+    "en": "An enterprise web application for managing multi-hospital General Affair operations across 9 support divisions, featuring a drag-and-drop Dynamic Form Builder, Excel-based Report Builder, QR-enabled asset management, shift scheduling, and multi-level approval workflows."
+  },
+  "stickerLabel": "DYNAMIC FORM BUILDER",
+  "accentToken": "info",
+  "stack": ["React.js", "TypeScript", "Material UI", "Vite"],
+  "screenshots": [
+    { "label": "01 / MULTI-RS DASHBOARD", "src": "" },
+    { "label": "02 / DYNAMIC FORM BUILDER", "src": "" },
+    { "label": "03 / EXCEL REPORT BUILDER", "src": "" }
+  ],
+  "secondaryCtaLabel": "Preview",
+  "caseStudy": {
+    "challengeTitle": {
+      "id": "Standardisasi Operasional & Pelacakan Aset Medis Lintas Cabang Rumah Sakit",
+      "en": "Standardizing Operations & Medical Asset Tracking Across Hospital Branches"
+    },
+    "challengeBody": {
+      "id": "Setiap unit rumah sakit memiliki formulir inspeksi berbeda, alur mutasi aset medis yang kompleks, serta kebutuhan ekspor laporan berkala yang sebelumnya menyita waktu tim operasional.",
+      "en": "Hospital branches operated with varying inspection checklists, complex medical asset transfers, and recurring reporting needs that drained operational hours."
+    },
+    "solutions": [
+      {
+        "num": "01",
+        "title": {
+          "id": "Dynamic Form Builder untuk Inspeksi & Operasional",
+          "en": "Dynamic Form Builder for Clinical & Facility Ops"
+        },
+        "desc": {
+          "id": "Mengembangkan pembuat formulir dinamis yang memungkinkan admin RS menyusun field, validasi, dan template inspeksi tanpa mengubah kode.",
+          "en": "Built a configurable form builder empowering hospital admins to compose fields, validations, and checklists without code deployments."
+        }
+      },
+      {
+        "num": "02",
+        "title": {
+          "id": "Assets Management Berbasis QR Code",
+          "en": "QR Code-Based Medical Assets Management"
+        },
+        "desc": {
+          "id": "Membangun modul inventaris aset dengan label QR untuk mencatat lokasi, status pemeliharaan, dan riwayat mutasi antar ruangan maupun cabang.",
+          "en": "Implemented QR-tagged asset tracking covering room locations, maintenance logs, and inter-branch transfer history."
+        }
+      },
+      {
+        "num": "03",
+        "title": {
+          "id": "Monitoring Tugas & Excel Report Builder",
+          "en": "Task Monitoring & Custom Excel Report Builder"
+        },
+        "desc": {
+          "id": "Menyediakan pantauan progres tugas lintas unit beserta penyusun kolom ekspor Excel sesuai format pelaporan manajemen.",
+          "en": "Delivered cross-department task monitoring paired with a configurable Excel report exporter tailored to management templates."
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "id": "Meningkatkan visibilitas lokasi dan status mutasi aset di berbagai cabang rumah sakit.",
+        "en": "Improved real-time visibility into asset locations and transfers across hospital branches."
+      },
+      {
+        "id": "Menghemat waktu rekap laporan operasional mingguan berkat Excel Report Builder terintegrasi.",
+        "en": "Saved weekly operational reporting hours via the integrated Excel Report Builder."
+      },
+      {
+        "id": "Mempercepat adaptasi SOP baru antar unit rumah sakit melalui Dynamic Form Builder.",
+        "en": "Accelerated rollout of updated SOP checklists across departments via the Dynamic Form Builder."
+      }
+    ]
+  }
+}

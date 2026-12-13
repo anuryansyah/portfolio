@@ -8,29 +8,19 @@ import {
   PillStamp,
   ZigzagSlideIn,
 } from "@/components/motion/mechanical-reveal";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import type { ProjectItem } from "@/data/projects";
 import {
-  PROJECTS_DATA,
-  type ProjectAccentToken,
-  type ProjectItem,
-} from "@/data/projects";
+  PROJECT_ACCENT_STICKER_SHADOW,
+  PROJECT_ACCENT_SURFACE,
+  PROJECT_ACCENT_VARIANT,
+} from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { MOTION_CONFIG } from "@/lib/motion-config";
 import { useOverlay } from "@/lib/overlay-context";
+import { useProjects } from "@/lib/projects-context";
 import { cn } from "@/lib/utils";
-
-const ACCENT_SURFACE: Record<ProjectAccentToken, string> = {
-  primary: "bg-primary text-primary-foreground",
-  secondary: "bg-secondary text-secondary-foreground",
-  info: "bg-info text-info-foreground",
-  success: "bg-success text-success-foreground",
-};
-
-const ACCENT_STICKER_SHADOW: Record<ProjectAccentToken, string> = {
-  primary: "shadow-[3px_3px_0px_var(--primary)]",
-  secondary: "shadow-[3px_3px_0px_var(--secondary)]",
-  info: "shadow-[3px_3px_0px_var(--info)]",
-  success: "shadow-[3px_3px_0px_var(--success)]",
-};
 
 interface ProjectsZigzagProps {
   projects?: ProjectItem[];
@@ -38,11 +28,13 @@ interface ProjectsZigzagProps {
 }
 
 export function ProjectsZigzag({
-  projects = PROJECTS_DATA,
+  projects,
   onSelectProject,
 }: ProjectsZigzagProps) {
-  const { dict, t } = useLanguage();
+  const { dict, locale, t } = useLanguage();
   const { activeProjectSlug, openProjectModal } = useOverlay();
+  const contextProjects = useProjects();
+  const items = projects ?? contextProjects;
 
   const handleOpenDetail = (project: ProjectItem) => {
     if (onSelectProject) {
@@ -80,19 +72,23 @@ export function ProjectsZigzag({
         </div>
 
         <span className="hidden font-mono text-xs font-black uppercase tracking-[0.12em] text-muted-foreground sm:block lg:text-[13px]">
-          {dict.works.count}
+          {`${String(items.length).padStart(2, "0")} ${
+            locale === "en" ? "ARCHIVED WORKS" : "ARSIP PROYEK"
+          }`}
         </span>
       </div>
 
       {/* Zigzag Project List */}
       <div className="relative z-10 flex w-full flex-col gap-6 lg:gap-9">
-        {projects.map((project, index) => {
+        {items.map((project, index) => {
           const isVisualLeftDesktop = index % 2 === 1;
           const coverSrc = project.screenshots[0]?.src;
-          const secondaryLabel =
-            project.secondaryCtaLabel === "Live Demo"
-              ? dict.works.liveDemo
-              : dict.works.preview;
+          const secondaryHref = project.liveUrl || project.repoUrl;
+          const secondaryLabel = project.liveUrl
+            ? project.secondaryCtaLabel === "Preview"
+              ? dict.works.preview
+              : dict.works.liveDemo
+            : "GitHub";
 
           return (
             <ZigzagSlideIn
@@ -120,14 +116,23 @@ export function ProjectsZigzag({
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
                       className={cn(
                         "inline-block border-2 border-border px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] lg:px-2.5 lg:py-1 lg:text-[11px]",
-                        ACCENT_SURFACE[project.accentToken]
+                        PROJECT_ACCENT_SURFACE[project.accentToken]
                       )}
                     >
                       {`${project.number} // ${t(project.category)}`}
                     </motion.span>
-                    <span className="inline-block border-2 border-border bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-muted-foreground lg:px-2.5 lg:py-1 lg:text-[11px]">
+                    <motion.span
+                      layoutId={
+                        MOTION_CONFIG.sharedLayoutProjectModal &&
+                        activeProjectSlug !== project.slug
+                          ? `project-period-${project.slug}`
+                          : undefined
+                      }
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="inline-block border-2 border-border bg-background px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-muted-foreground lg:px-2.5 lg:py-1 lg:text-[11px]"
+                    >
                       {project.period}
-                    </span>
+                    </motion.span>
                   </div>
 
                   {/* Title & Summary */}
@@ -150,47 +155,44 @@ export function ProjectsZigzag({
                   {/* Tech Stack Pills */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-1 lg:gap-2">
                     {project.stack.map((tech) => (
-                      <span
+                      <Badge
                         key={tech}
-                        className="inline-block border-2 border-border bg-muted px-2 py-0.5 font-sans text-[11px] font-bold text-foreground lg:px-2.5 lg:py-[5px] lg:text-xs"
+                        variant="muted"
+                        noShadow
+                        className="px-2 py-0.5 font-sans text-[11px] font-bold normal-case tracking-normal text-foreground lg:px-2.5 lg:py-[5px] lg:text-xs"
                       >
                         {tech}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 </div>
 
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
+                  <Button
                     type="button"
+                    variant={PROJECT_ACCENT_VARIANT[project.accentToken]}
                     onClick={() => handleOpenDetail(project)}
-                    className={cn(
-                      "inline-flex cursor-pointer items-center gap-2 border-2 border-border px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal transition-all hover:brightness-95 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-5 lg:py-3 lg:text-[13px]",
-                      ACCENT_SURFACE[project.accentToken]
-                    )}
+                    className="h-auto cursor-pointer px-4 py-2.5 font-sans text-xs font-black uppercase tracking-[0.06em] shadow-brutal hover:brightness-95 lg:px-5 lg:py-3 lg:text-[13px] [&_svg]:size-[15px]"
                   >
                     <span>{dict.works.viewDetail}</span>
-                    <ArrowUpRight className="size-[15px]" strokeWidth={2.75} />
-                  </button>
+                    <ArrowUpRight strokeWidth={2.75} />
+                  </Button>
 
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border-2 border-border bg-background px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.06em] text-foreground shadow-brutal transition-all hover:bg-muted active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-[18px] lg:py-3 lg:text-[13px]"
+                  {secondaryHref && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="h-auto bg-background px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.06em] text-foreground shadow-brutal lg:px-[18px] lg:py-3 lg:text-[13px]"
                     >
-                      <span>{secondaryLabel}</span>
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenDetail(project)}
-                      className="inline-flex cursor-pointer items-center gap-2 border-2 border-border bg-background px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.06em] text-foreground shadow-brutal transition-all hover:bg-muted active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-[18px] lg:py-3 lg:text-[13px]"
-                    >
-                      <span>{secondaryLabel}</span>
-                    </button>
+                      <a
+                        href={secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{secondaryLabel}</span>
+                      </a>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -239,7 +241,7 @@ export function ProjectsZigzag({
                     className={cn(
                       "-rotate-2 border-2 border-border bg-foreground px-2.5 py-1 text-card dark:bg-background dark:text-foreground lg:px-3 lg:py-[5px]",
                       isVisualLeftDesktop ? "lg:-rotate-2" : "lg:rotate-2",
-                      ACCENT_STICKER_SHADOW[project.accentToken]
+                      PROJECT_ACCENT_STICKER_SHADOW[project.accentToken]
                     )}
                   >
                     <span className="block font-mono text-[9px] font-bold uppercase leading-none tracking-[0.12em] lg:text-[10px]">

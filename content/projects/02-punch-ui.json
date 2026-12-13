@@ -1,0 +1,98 @@
+{
+  "$schema": "../_schemas/project.schema.json",
+  "slug": "punch-ui",
+  "number": "02",
+  "category": {
+    "id": "Design System & UI Library",
+    "en": "Design System & UI Library"
+  },
+  "period": "Nov 2026 — KINI",
+  "role": "Creator & Design System Engineer",
+  "sector": "Design System / OSS",
+  "architecture": "shadcn Custom Registry",
+  "title": {
+    "id": "Punch UI — Library Komponen Neobrutalism",
+    "en": "Punch UI — Neobrutalist Components Library"
+  },
+  "summary": {
+    "id": "Library komponen shadcn/ui bergaya Neobrutalist dengan 47+ komponen interaktif, 6 preset warna live, Custom Theme Builder otomatis kontras WCAG, serta dokumentasi bilingual ID/EN.",
+    "en": "Neobrutalist shadcn/ui component registry featuring 47+ interactive components, 6 live color presets, WCAG-aware Custom Theme Builder, and bilingual ID/EN documentation."
+  },
+  "stickerLabel": "47+ COMPONENTS",
+  "accentToken": "primary",
+  "stack": [
+    "Next.js",
+    "React.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "screenshots": [
+    { "label": "01 / Homepage & Live Showcase", "src": "" },
+    { "label": "02 / Theme Customizer & Color Builder", "src": "" },
+    { "label": "03 / Bilingual Docs & Catalog", "src": "" },
+    { "label": "04 / Dark Mode & Interactive Widgets", "src": "" }
+  ],
+  "liveUrl": "https://punch-ui-seven.vercel.app",
+  "repoUrl": "https://github.com/anuryansyah/punch-ui",
+  "secondaryCtaLabel": "Preview",
+  "caseStudy": {
+    "challengeTitle": {
+      "id": "Membangun Sistem Neobrutalism yang Tetap Aksesibel & Siap Produksi",
+      "en": "Crafting a Production-Ready, Accessible Neobrutalist Design System"
+    },
+    "challengeBody": {
+      "id": "Banyak kit Neobrutalism hanya berhenti di konsep visual tanpa aksesibilitas keyboard, kontras warna yang aman, maupun kemudahan instalasi per komponen seperti ekosistem shadcn/ui.",
+      "en": "Many Neobrutalist UI kits stop at visual demos without keyboard accessibility, reliable color contrast, or effortless per-component installation like shadcn/ui."
+    },
+    "solutions": [
+      {
+        "num": "01",
+        "title": {
+          "id": "47+ Komponen Radix UI + Custom Registry CLI",
+          "en": "47+ Radix UI Primitives & Custom Registry CLI"
+        },
+        "desc": {
+          "id": "Menyusun seluruh komponen di atas Radix UI & Tailwind CSS v3 dengan format registry.json resmi agar bisa dipasang langsung via npx shadcn@latest add.",
+          "en": "Built all 47+ components on Radix UI and Tailwind CSS v3 using the official registry.json schema for instant installation via npx shadcn@latest add."
+        }
+      },
+      {
+        "num": "02",
+        "title": {
+          "id": "Mesin Tema CSS Variables Real-Time & Auto-Contrast",
+          "en": "Real-Time CSS Variables Theme Engine & Auto-Contrast"
+        },
+        "desc": {
+          "id": "Menyediakan Theme Builder interaktif yang otomatis menghitung warna teks foreground kontras tinggi dan menghasilkan potongan CSS siap salin.",
+          "en": "Created an interactive Theme Builder that automatically computes WCAG-compliant foreground colors and exports copy-ready CSS tokens."
+        }
+      },
+      {
+        "num": "03",
+        "title": {
+          "id": "Dokumentasi Interaktif Bilingual ID | EN",
+          "en": "Interactive Bilingual ID | EN Documentation"
+        },
+        "desc": {
+          "id": "Dilengkapi preview langsung, Shiki syntax highlighting, pencarian cepat Cmd+K, serta panduan integrasi Next.js dan Vite.",
+          "en": "Equipped with live interactive previews, Shiki syntax highlighting, Cmd+K quick search, and Next.js + Vite integration guides."
+        }
+      }
+    ],
+    "impacts": [
+      {
+        "id": "Menghasilkan 47+ komponen publik yang dapat diinstal langsung lintas proyek React & Next.js.",
+        "en": "Shipped 47+ public registry items installable across React and Next.js apps."
+      },
+      {
+        "id": "Menjadi fondasi visual utama (dogfooding 1:1) bagi situs portfolio ini.",
+        "en": "Serves as the live 1:1 visual foundation powering this portfolio."
+      },
+      {
+        "id": "Menjaga konsistensi border 2px, hard offset shadow, dan kontras WCAG di Light maupun Dark Mode.",
+        "en": "Maintains strict 2px borders, hard offset shadows, and WCAG contrast across Light and Dark modes."
+      }
+    ]
+  }
+}

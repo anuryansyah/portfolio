@@ -3,18 +3,13 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Download,
-  Github,
-  Linkedin,
-  MessageCircle,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { DarkModeSquareWipeButton } from "@/components/controls/dark-mode-button";
 import { LangToggle } from "@/components/controls/lang-toggle";
 import { ThemePopover6 } from "@/components/controls/theme-popover-6";
+import { Button } from "@/components/ui/button";
 import { PROFILE_DATA } from "@/data/profile";
+import { getSocialLinks } from "@/lib/design-maps";
 import { useLanguage } from "@/lib/i18n";
 import { useOverlay } from "@/lib/overlay-context";
 import { cn } from "@/lib/utils";
@@ -24,8 +19,6 @@ interface MenuNavItem {
   sectionId: string;
   titleId: string;
   titleEn: string;
-  subId: string;
-  subEn: string;
   surface: string;
   rotate: number;
   widthClass: string;
@@ -37,8 +30,6 @@ const MENU_ITEMS: MenuNavItem[] = [
     sectionId: "about",
     titleId: "DI BALIK KODE",
     titleEn: "BEHIND THE CODE",
-    subId: "Profil, pengalaman 3+ tahun, & CRAFT.TS",
-    subEn: "Profile, 3+ years experience, & CRAFT.TS",
     surface: "bg-secondary text-secondary-foreground",
     rotate: -2,
     widthClass: "lg:w-[700px]",
@@ -48,8 +39,6 @@ const MENU_ITEMS: MenuNavItem[] = [
     sectionId: "works",
     titleId: "PRODUK & SISTEM",
     titleEn: "PRODUCTS & SYSTEMS",
-    subId: "04 arsip proyek & studi kasus unggulan",
-    subEn: "04 project archives & featured case studies",
     surface: "bg-primary text-primary-foreground",
     rotate: 1,
     widthClass: "lg:w-[760px]",
@@ -59,8 +48,6 @@ const MENU_ITEMS: MenuNavItem[] = [
     sectionId: "toolkit",
     titleId: "TOOLKIT & STACK",
     titleEn: "TOOLKIT & STACK",
-    subId: "17 teknologi Frontend, Backend, & Tools",
-    subEn: "17 Frontend, Backend, & Architecture tools",
     surface: "bg-info text-info-foreground",
     rotate: -1,
     widthClass: "lg:w-[710px]",
@@ -70,8 +57,6 @@ const MENU_ITEMS: MenuNavItem[] = [
     sectionId: "contact",
     titleId: "MARI BERKOLABORASI",
     titleEn: "LET'S COLLABORATE",
-    subId: "Email satu klik, GitHub, LinkedIn, & CV",
-    subEn: "One-click email, GitHub, LinkedIn, & CV",
     surface: "bg-success text-success-foreground",
     rotate: 2,
     widthClass: "lg:w-[730px]",
@@ -80,7 +65,7 @@ const MENU_ITEMS: MenuNavItem[] = [
 
 export function CreativeMenuOverlay() {
   const { menuOpen, closeMenu } = useOverlay();
-  const { locale, dict } = useLanguage();
+  const { locale, dict, t } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const [activeNum, setActiveNum] = React.useState<string | null>(null);
@@ -132,32 +117,11 @@ export function CreativeMenuOverlay() {
     router.push(`/#${sectionId}`);
   };
 
-  const socialChips = [
-    {
-      label: "GitHub",
-      href: PROFILE_DATA.githubUrl,
-      icon: Github,
-      style: "bg-brand-github text-white",
-    },
-    {
-      label: "LinkedIn",
-      href: PROFILE_DATA.linkedinUrl,
-      icon: Linkedin,
-      style: "bg-brand-linkedin text-white",
-    },
-    {
-      label: "WhatsApp",
-      href: PROFILE_DATA.whatsappUrl,
-      icon: MessageCircle,
-      style: "bg-brand-whatsapp text-black",
-    },
-    {
-      label: "CV",
-      href: PROFILE_DATA.cvPdfUrl,
-      icon: Download,
-      style: "bg-primary text-primary-foreground",
-    },
-  ];
+  const socialChips = getSocialLinks(
+    PROFILE_DATA,
+    t(PROFILE_DATA.cvPdfUrl),
+    "CV"
+  );
 
   const keymapRows = [
     { key: "[M]", label: "MENU" },
@@ -215,15 +179,16 @@ export function CreativeMenuOverlay() {
                   size="bar"
                   className="size-[34px] lg:size-[38px]"
                 />
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
                   onClick={closeMenu}
                   aria-label={locale === "en" ? "Close menu" : "Tutup menu"}
-                  className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 border-2 border-border bg-secondary px-2.5 font-mono text-[10px] font-black uppercase leading-none text-secondary-foreground shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-[38px] lg:gap-2 lg:px-[15px] lg:text-xs"
+                  className="h-[34px] cursor-pointer gap-1.5 px-2.5 py-0 font-mono text-[10px] font-black uppercase leading-none shadow-brutal-pill hover:brightness-95 active:translate-x-[3px] active:translate-y-[3px] lg:h-[38px] lg:gap-2 lg:px-[15px] lg:text-xs [&_svg]:size-3.5 lg:[&_svg]:size-4"
                 >
                   <span>ESC</span>
-                  <X className="size-3.5 lg:size-4" strokeWidth={2.75} />
-                </button>
+                  <X strokeWidth={2.75} />
+                </Button>
               </div>
               <div className="hidden size-[22px] shrink-0 border-r-2 border-t-2 border-border lg:block" />
             </div>
@@ -239,7 +204,6 @@ export function CreativeMenuOverlay() {
                 const isActive = activeNum === item.num;
                 const isHovered = hoveredNum === item.num;
                 const title = locale === "en" ? item.titleEn : item.titleId;
-                const sub = locale === "en" ? item.subEn : item.subId;
 
                 return (
                   <motion.button
@@ -287,7 +251,7 @@ export function CreativeMenuOverlay() {
                       "group relative flex w-full cursor-pointer items-center justify-between border-2 border-border p-4 text-left shadow-[5px_5px_0px_var(--border)] transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:px-8 lg:py-[22px] lg:shadow-brutal-xl",
                       "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
                       item.surface,
-                      item.widthClass
+                      item.widthClass,
                     )}
                   >
                     {/* ACTIVE Tag — hanya tampil di section yang sedang aktif */}
@@ -305,9 +269,6 @@ export function CreativeMenuOverlay() {
                       <div className="flex flex-col gap-0.5">
                         <span className="font-sans text-xl font-black uppercase leading-none tracking-[-0.02em] sm:text-2xl lg:text-[32px]">
                           {title}
-                        </span>
-                        <span className="font-sans text-[11px] font-bold opacity-80 lg:text-[13px]">
-                          {sub}
                         </span>
                       </div>
                     </div>
@@ -346,16 +307,18 @@ export function CreativeMenuOverlay() {
           </div>
 
           {/* ================= BOTTOM BAR ================= */}
-          <div className="relative z-20 flex w-full shrink-0 flex-col items-center justify-between gap-4 px-5 pb-6 pt-2 lg:flex-row lg:items-end lg:px-8 lg:pb-7">
+          <div className="relative z-20 flex w-full shrink-0 flex-col items-center justify-between gap-4 px-5 pb-6 pt-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end lg:px-8 lg:pb-7">
             {/* Bottom Left Status */}
-            <div className="hidden items-end gap-3 lg:flex">
+            <div className="hidden items-end gap-3 lg:flex lg:justify-self-start">
               <div className="size-[22px] shrink-0 border-b-2 border-l-2 border-border" />
-              <div className="flex items-center gap-[7px] pb-1">
-                <span className="block size-[7px] rounded-full bg-success" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  {dict.hero.openToWork}
-                </span>
-              </div>
+              {PROFILE_DATA.openToWork && (
+                <div className="flex items-center gap-[7px] pb-1">
+                  <span className="block size-[7px] rounded-full bg-success" />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                    {dict.hero.openToWork}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Bottom Center 4 Brand Social Chips */}
@@ -363,25 +326,30 @@ export function CreativeMenuOverlay() {
               {socialChips.map((chip) => {
                 const Icon = chip.icon;
                 return (
-                  <a
+                  <Button
                     key={chip.label}
-                    href={chip.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    asChild
                     className={cn(
-                      "inline-flex items-center gap-1.5 border-2 border-border px-3 py-[7px] font-sans text-[11px] font-black uppercase shadow-brutal-pill transition-all hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "h-auto gap-1.5 px-3 py-[7px] font-sans text-[11px] font-black uppercase shadow-brutal-pill hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] [&_svg]:size-3.5",
                       chip.style
                     )}
                   >
-                    <Icon className="size-3.5 shrink-0" strokeWidth={2.5} />
-                    <span>{chip.label}</span>
-                  </a>
+                    <a
+                      href={chip.href}
+                      download={chip.download ? true : undefined}
+                      target={chip.download ? undefined : "_blank"}
+                      rel={chip.download ? undefined : "noopener noreferrer"}
+                    >
+                      <Icon strokeWidth={2.5} />
+                      <span>{chip.label}</span>
+                    </a>
+                  </Button>
                 );
               })}
             </div>
 
             {/* Bottom Right Email */}
-            <div className="hidden items-end gap-3 lg:flex">
+            <div className="hidden items-end gap-3 lg:flex lg:justify-self-end">
               <span className="pb-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {PROFILE_DATA.email}
               </span>

@@ -189,29 +189,10 @@
   z-index: 9999;
 }
 
-/* Inverted Running Marquee Base Keyframe */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  animation: marquee-scroll 44s linear infinite;
-  will-change: transform;
-}
-
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-marquee {
-    animation: none;
   }
 
   *,

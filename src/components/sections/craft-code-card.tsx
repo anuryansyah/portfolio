@@ -33,31 +33,31 @@ export function CraftCodeCard({
     margin: "0px 0px -16% 0px",
   });
 
-  const entries =
-    locale === "en"
-      ? {
-          roleKey: "role",
-          roleVal: craftObject.en.role,
-          locKey: "location",
-          locVal: craftObject.en.location,
-          specKey: "specialties",
-          specs: craftObject.en.specialties,
-          statusKey: "status",
-          statusVal: craftObject.en.status,
-        }
-      : {
-          roleKey: "peran",
-          roleVal: craftObject.id.peran,
-          locKey: "lokasi",
-          locVal: craftObject.id.lokasi,
-          specKey: "spesialisasi",
-          specs: craftObject.id.spesialisasi,
-          statusKey: "status",
-          statusVal: craftObject.id.status,
-        };
+  const lines: CodeLine[] = React.useMemo(() => {
+    const entries =
+      locale === "en"
+        ? {
+            roleKey: "role",
+            roleVal: craftObject.en.role,
+            locKey: "location",
+            locVal: craftObject.en.location,
+            specKey: "specialties",
+            specs: craftObject.en.specialties,
+            statusKey: "status",
+            statusVal: craftObject.en.status,
+          }
+        : {
+            roleKey: "peran",
+            roleVal: craftObject.id.peran,
+            locKey: "lokasi",
+            locVal: craftObject.id.lokasi,
+            specKey: "spesialisasi",
+            specs: craftObject.id.spesialisasi,
+            statusKey: "status",
+            statusVal: craftObject.id.status,
+          };
 
-  const lines: CodeLine[] = React.useMemo(
-    () => [
+    return [
       {
         tokens: [
           { text: "const ", className: "text-neutral-400" },
@@ -109,9 +109,8 @@ export function CraftCodeCard({
       {
         tokens: [{ text: "};", className: "text-neutral-400" }],
       },
-    ],
-    [entries]
-  );
+    ];
+  }, [locale, craftObject]);
 
   const totalChars = React.useMemo(
     () =>
@@ -128,17 +127,15 @@ export function CraftCodeCard({
     MOTION_CONFIG.craftTypingEffect ? 0 : totalChars
   );
   const hasTypedRef = React.useRef(false);
+  const isFinishedRef = React.useRef(!MOTION_CONFIG.craftTypingEffect);
 
   // Jika reduced motion aktif atau bahasa diganti setelah selesai mengetik, langsung tampil penuh
   React.useEffect(() => {
-    if (!shouldAnimate) {
-      setTypedChars(totalChars);
-      return;
-    }
-    if (hasTypedRef.current && typedChars >= totalChars - 10) {
+    if (!shouldAnimate || isFinishedRef.current) {
+      isFinishedRef.current = true;
       setTypedChars(totalChars);
     }
-  }, [shouldAnimate, totalChars, typedChars]);
+  }, [shouldAnimate, totalChars]);
 
   React.useEffect(() => {
     if (!isInView || hasTypedRef.current || !shouldAnimate) {
@@ -146,12 +143,14 @@ export function CraftCodeCard({
     }
 
     hasTypedRef.current = true;
+    isFinishedRef.current = false;
     setTypedChars(0);
     let current = 0;
     const timer = window.setInterval(() => {
       current += 1;
       setTypedChars(current);
       if (current >= totalChars) {
+        isFinishedRef.current = true;
         window.clearInterval(timer);
       }
     }, 36);
