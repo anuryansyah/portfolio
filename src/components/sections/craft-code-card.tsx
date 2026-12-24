@@ -166,7 +166,7 @@ export function CraftCodeCard({
   return (
     <div
       ref={cardRef}
-      className="flex flex-1 flex-col justify-between gap-3 border-2 border-black bg-dark-surface p-5 shadow-[5px_5px_0px_#000000] lg:p-6 lg:shadow-[6px_6px_0px_#000000]"
+      className="flex flex-1 flex-col justify-between gap-3 border-2 border-border bg-dark-surface p-5 shadow-brutal lg:p-6 lg:shadow-brutal-lg"
     >
       {/* Header */}
       <div className="flex items-center justify-between">

@@ -7,6 +7,7 @@ import {
   MechanicalStamp,
   PillStamp,
 } from "@/components/motion/mechanical-reveal";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import {
   SKILLS_DATA,
   type SkillCategory,
@@ -120,7 +121,7 @@ export function ToolkitBoard({
             className="border-2 border-border bg-primary px-2.5 py-1 text-primary-foreground shadow-brutal-pill lg:px-3 lg:py-[5px]"
           >
             <span className="block font-mono text-[11px] font-black uppercase leading-none tracking-[0.14em] lg:text-xs">
-              {dict.toolkit.pill}
+              <ScrambleText text={dict.toolkit.pill} />
             </span>
           </PillStamp>
           <BlockWipeHeading>
@@ -128,7 +129,7 @@ export function ToolkitBoard({
               id="toolkit-heading"
               className="font-sans text-3xl font-black leading-[1.06] tracking-[-0.03em] text-foreground md:text-4xl lg:text-5xl lg:leading-[1.04]"
             >
-              {dict.toolkit.heading}
+              <ScrambleText text={dict.toolkit.heading} />
             </h2>
           </BlockWipeHeading>
         </div>
@@ -262,10 +263,10 @@ export function ToolkitBoard({
                 type="button"
                 onClick={() => toggleCategory(cell.category)}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-1.5 p-4 text-left transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring lg:gap-2 lg:p-[22px]",
+                  "flex cursor-pointer flex-col gap-1.5 p-4 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring lg:gap-2 lg:p-[22px]",
                   idx < summaryCells.length - 1 &&
                     "border-b-2 border-border lg:border-b-0 lg:border-r-2",
-                  isSelected && "bg-muted/80"
+                  isSelected && "bg-muted"
                 )}
               >
                 <div className="flex w-full items-center justify-between gap-2">

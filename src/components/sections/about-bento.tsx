@@ -8,6 +8,7 @@ import {
   MechanicalStamp,
   PillStamp,
 } from "@/components/motion/mechanical-reveal";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { CraftCodeCard } from "@/components/sections/craft-code-card";
 import { Button } from "@/components/ui/button";
 import { PROFILE_DATA, type ProfileData } from "@/data/profile";
@@ -67,13 +68,13 @@ export function AboutBento({ profile = PROFILE_DATA }: AboutBentoProps) {
       <div className="flex w-full items-center justify-between gap-4">
         <PillStamp
           rotate={-1}
-          className="border-2 border-black bg-primary px-2.5 py-1 text-primary-foreground shadow-[3px_3px_0px_#000000] lg:px-3 lg:py-[5px]"
+          className="border-2 border-border bg-primary px-2.5 py-1 text-primary-foreground shadow-brutal-pill lg:px-3 lg:py-[5px]"
         >
           <span className="block font-mono text-[11px] font-black uppercase leading-none tracking-[0.14em] lg:text-xs">
-            {dict.about.pill}
+            <ScrambleText text={dict.about.pill} />
           </span>
         </PillStamp>
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-secondary-foreground/75 lg:text-xs lg:tracking-[0.12em]">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-secondary-foreground opacity-80 lg:text-xs lg:tracking-[0.12em]">
           <span className="sm:hidden">{dict.about.metaMobile}</span>
           <span className="hidden sm:inline">{dict.about.meta}</span>
         </span>
@@ -82,14 +83,14 @@ export function AboutBento({ profile = PROFILE_DATA }: AboutBentoProps) {
       {/* 12-Column Asymmetric Bento Grid */}
       <div className="grid w-full grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         {/* Left: Statement Card (7 cols on desktop) */}
-        <MechanicalStamp className="flex flex-col justify-between gap-5 border-2 border-black bg-background p-5 shadow-[6px_6px_0px_#000000] md:p-7 lg:col-span-7 lg:gap-7 lg:p-9 lg:shadow-[8px_8px_0px_#000000]">
+        <MechanicalStamp className="flex flex-col justify-between gap-5 border-2 border-border bg-background p-5 shadow-brutal-lg md:p-7 lg:col-span-7 lg:gap-7 lg:p-9 lg:shadow-brutal-xl">
           <div className="flex flex-col gap-4">
             <BlockWipeHeading>
               <h2
                 id="about-heading"
                 className="font-sans text-[28px] font-black leading-[1.08] tracking-[-0.03em] text-foreground md:text-4xl lg:text-[44px] lg:leading-[1.06]"
               >
-                {t(profile.aboutHeadline)}
+                <ScrambleText text={t(profile.aboutHeadline)} />
               </h2>
             </BlockWipeHeading>
             <p className="font-sans text-sm font-medium leading-[1.6] text-muted-foreground md:text-base lg:text-[17px]">
@@ -117,7 +118,7 @@ export function AboutBento({ profile = PROFILE_DATA }: AboutBentoProps) {
             {/* Years Tile with Mechanical Odometer */}
             <MechanicalStamp
               delay={0.07}
-              className="flex flex-col justify-between gap-2 border-2 border-black bg-primary p-4 text-primary-foreground shadow-[5px_5px_0px_#000000] lg:gap-3 lg:p-6 lg:shadow-[6px_6px_0px_#000000]"
+              className="flex flex-col justify-between gap-2 border-2 border-border bg-primary p-4 text-primary-foreground shadow-brutal lg:gap-3 lg:p-6 lg:shadow-brutal-lg"
             >
               <span className="font-mono text-[10px] font-black uppercase tracking-[0.12em] lg:text-[11px]">
                 {dict.about.expKicker}
@@ -136,7 +137,7 @@ export function AboutBento({ profile = PROFILE_DATA }: AboutBentoProps) {
             {/* Location Tile */}
             <MechanicalStamp
               delay={0.13}
-              className="flex flex-col justify-between gap-2 border-2 border-black bg-info p-4 text-info-foreground shadow-[5px_5px_0px_#000000] lg:gap-3 lg:p-6 lg:shadow-[6px_6px_0px_#000000]"
+              className="flex flex-col justify-between gap-2 border-2 border-border bg-info p-4 text-info-foreground shadow-brutal lg:gap-3 lg:p-6 lg:shadow-brutal-lg"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.12em] lg:text-[11px]">
