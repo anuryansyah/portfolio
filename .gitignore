@@ -42,3 +42,7 @@ next-env.d.ts
 # internal planning & specs
 /docs
 
+# enforce npm lockfile only
+pnpm-lock.yaml
+yarn.lock
+
