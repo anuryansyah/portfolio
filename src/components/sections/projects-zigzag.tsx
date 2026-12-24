@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import {
   BlockWipeHeading,
   PillStamp,
   ZigzagSlideIn,
 } from "@/components/motion/mechanical-reveal";
+import { ProjectCursorBadge } from "@/components/motion/project-cursor-badge";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { ProjectItem } from "@/data/projects";
@@ -36,12 +38,47 @@ export function ProjectsZigzag({
   const contextProjects = useProjects();
   const items = projects ?? contextProjects;
 
+  // Custom Cursor Sticker state untuk preview gambar proyek (desktop fine pointer only)
+  const [cursorVisible, setCursorVisible] = React.useState(false);
+  const [isFinePointer, setIsFinePointer] = React.useState(false);
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    setIsFinePointer(window.matchMedia("(pointer: fine)").matches);
+  }, []);
+
+  React.useEffect(() => {
+    if (activeProjectSlug) {
+      setCursorVisible(false);
+    }
+  }, [activeProjectSlug]);
+
   const handleOpenDetail = (project: ProjectItem) => {
+    setCursorVisible(false);
     if (onSelectProject) {
       onSelectProject(project.slug);
       return;
     }
     openProjectModal(project.slug);
+  };
+
+  const handleVisualPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isFinePointer || e.pointerType !== "mouse") return;
+    cursorX.set(e.clientX);
+    cursorY.set(e.clientY);
+    setCursorVisible(true);
+  };
+
+  const handleVisualPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isFinePointer || e.pointerType !== "mouse") return;
+    cursorX.set(e.clientX);
+    cursorY.set(e.clientY);
+  };
+
+  const handleVisualPointerLeave = () => {
+    setCursorVisible(false);
   };
 
   return (
@@ -50,6 +87,13 @@ export function ProjectsZigzag({
       aria-labelledby="works-heading"
       className="relative flex w-full flex-col gap-7 overflow-clip border-b-2 border-border bg-background bg-pattern-milimeter px-5 py-12 md:px-10 md:py-16 lg:gap-11 lg:px-16 lg:py-24"
     >
+      <ProjectCursorBadge
+        visible={cursorVisible && !activeProjectSlug}
+        label={locale === "en" ? "VIEW CASE" : "LIHAT DETAIL"}
+        x={cursorX}
+        y={cursorY}
+      />
+
       {/* Header Row */}
       <div className="relative z-10 flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:gap-6">
         <div className="flex flex-col items-start gap-2.5 lg:gap-3">
@@ -58,7 +102,7 @@ export function ProjectsZigzag({
             className="border-2 border-border bg-secondary px-2.5 py-1 text-secondary-foreground shadow-brutal-pill lg:px-3 lg:py-[5px]"
           >
             <span className="block font-mono text-[11px] font-black uppercase leading-none tracking-[0.14em] lg:text-xs">
-              {dict.works.pill}
+              <ScrambleText text={dict.works.pill} />
             </span>
           </PillStamp>
           <BlockWipeHeading>
@@ -66,7 +110,7 @@ export function ProjectsZigzag({
               id="works-heading"
               className="font-sans text-3xl font-black leading-[1.06] tracking-[-0.03em] text-foreground md:text-4xl lg:text-5xl lg:leading-[1.04]"
             >
-              {dict.works.heading}
+              <ScrambleText text={dict.works.heading} />
             </h2>
           </BlockWipeHeading>
         </div>
@@ -207,6 +251,9 @@ export function ProjectsZigzag({
                 }
                 transition={{ type: "spring", stiffness: 360, damping: 32 }}
                 onClick={() => handleOpenDetail(project)}
+                onPointerEnter={handleVisualPointerEnter}
+                onPointerMove={handleVisualPointerMove}
+                onPointerLeave={handleVisualPointerLeave}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -218,6 +265,7 @@ export function ProjectsZigzag({
                 aria-label={`${dict.works.viewDetail} ${t(project.title)}`}
                 className={cn(
                   "group relative flex h-[200px] w-full shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 overflow-clip border-b-2 border-border bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:h-[260px] lg:h-auto lg:min-h-[340px] lg:w-[440px] lg:border-b-0 xl:w-[540px]",
+                  MOTION_CONFIG.projectCursorBadge && isFinePointer && "lg:cursor-none",
                   isVisualLeftDesktop ? "lg:border-r-2" : "lg:border-l-2"
                 )}
               >

@@ -1,11 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ProjectDetailView } from "@/components/overlays/project-detail-view";
 import type { ProjectItem } from "@/data/projects";
 import { useOverlay } from "@/lib/overlay-context";
 import { useProjects } from "@/lib/projects-context";
+
+const SHEET_TRANSITION = {
+  duration: 0.44,
+  ease: [0.76, 0, 0.24, 1] as const,
+};
 
 export function ProjectDetailModal() {
   const { activeProjectSlug, closeProjectModal, replaceProjectModal } =
@@ -63,23 +68,24 @@ export function ProjectDetailModal() {
   );
 
   return (
-    <>
+    <AnimatePresence>
       {project && (
         <motion.div
-          key="project-detail-modal-backdrop"
+          key="project-detail-modal-sheet"
           role="dialog"
           aria-modal="true"
           aria-label={project.slug}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.18 } }}
+          initial={{ y: "100%" }}
+          animate={{ y: "0%", transition: SHEET_TRANSITION }}
+          exit={{ y: "100%", transition: SHEET_TRANSITION }}
           className="fixed inset-0 z-[60] overflow-hidden bg-background"
         >
-          {/* Snapshot statis lembar sebelumnya di belakang saat transisi BERIKUTNYA (tanpa layoutId agar tidak morph balik ke list) */}
+          {/* Snapshot statis lembar sebelumnya di belakang saat transisi BERIKUTNYA */}
           {prevSnapshot && (
             <div
               ref={prevSnapshotRef}
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-10 overflow-y-auto overflow-x-clip bg-background"
+              className="pointer-events-none absolute inset-0 z-10 overflow-y-auto overflow-x-clip bg-background"
             >
               <ProjectDetailView
                 project={prevSnapshot.project}
@@ -89,15 +95,12 @@ export function ProjectDetailModal() {
             </div>
           )}
 
-          {/* Lembar proyek aktif */}
+          {/* Lembar proyek aktif — BERIKUTNYA geser dari kanan menimpa lembar sebelumnya */}
           <motion.div
             ref={activeSheetRef}
             key={project.slug}
             initial={isNextSliding ? { x: "100%" } : false}
-            animate={{
-              x: "0%",
-              transition: { duration: 0.38, ease: [0.76, 0, 0.24, 1] },
-            }}
+            animate={{ x: "0%", transition: SHEET_TRANSITION }}
             onAnimationComplete={() => {
               if (isNextSliding) {
                 setPrevSnapshot(null);
@@ -106,20 +109,20 @@ export function ProjectDetailModal() {
             }}
             className={
               isNextSliding
-                ? "fixed inset-0 z-20 overflow-y-auto overflow-x-clip border-l-4 border-primary bg-background"
-                : "fixed inset-0 z-20 overflow-y-auto overflow-x-clip bg-background"
+                ? "absolute inset-0 z-20 overflow-y-auto overflow-x-clip border-l-4 border-primary bg-background"
+                : "absolute inset-0 z-20 overflow-y-auto overflow-x-clip bg-background"
             }
           >
             <ProjectDetailView
               project={project}
               isModal
-              disableSharedLayout={isNextSliding}
+              disableSharedLayout
               onClose={closeProjectModal}
               onSelectNext={handleSelectNext}
             />
           </motion.div>
         </motion.div>
       )}
-    </>
+    </AnimatePresence>
   );
 }

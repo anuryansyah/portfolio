@@ -19,6 +19,8 @@ export interface MotionConfig {
   techDeckFanIn: boolean;
   emailCopyConfetti: boolean;
   keyboardShortcuts: boolean;
+  projectCursorBadge: boolean;
+  splitFlapText: boolean;
 }
 
 export const MOTION_CONFIG: MotionConfig = {
@@ -34,9 +36,11 @@ export const MOTION_CONFIG: MotionConfig = {
   scrollVelocityMarquee: true,
   odometerCounters: true,
   craftTypingEffect: true,
-  sharedLayoutProjectModal: true,
+  sharedLayoutProjectModal: false,
   sharedLayoutStackOverlay: true,
   techDeckFanIn: true,
   emailCopyConfetti: true,
   keyboardShortcuts: true,
+  projectCursorBadge: true,
+  splitFlapText: true,
 };

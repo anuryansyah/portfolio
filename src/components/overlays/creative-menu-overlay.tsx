@@ -7,6 +7,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { DarkModeSquareWipeButton } from "@/components/controls/dark-mode-button";
 import { LangToggle } from "@/components/controls/lang-toggle";
 import { ThemePopover6 } from "@/components/controls/theme-popover-6";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { Button } from "@/components/ui/button";
 import { PROFILE_DATA } from "@/data/profile";
 import { getSocialLinks } from "@/lib/design-maps";
@@ -70,6 +71,13 @@ export function CreativeMenuOverlay() {
   const pathname = usePathname();
   const [activeNum, setActiveNum] = React.useState<string | null>(null);
   const [hoveredNum, setHoveredNum] = React.useState<string | null>(null);
+  const [scrambleTriggers, setScrambleTriggers] = React.useState<
+    Record<string, number>
+  >({});
+
+  const bumpScramble = (num: string) => {
+    setScrambleTriggers((prev) => ({ ...prev, [num]: (prev[num] ?? 0) + 1 }));
+  };
 
   // Deteksi section yang sedang aktif di viewport saat Menu 99 dibuka
   React.useEffect(() => {
@@ -210,9 +218,15 @@ export function CreativeMenuOverlay() {
                     key={item.num}
                     type="button"
                     onClick={() => handleNavigate(item.sectionId)}
-                    onMouseEnter={() => setHoveredNum(item.num)}
+                    onMouseEnter={() => {
+                      setHoveredNum(item.num);
+                      bumpScramble(item.num);
+                    }}
                     onMouseLeave={() => setHoveredNum(null)}
-                    onFocus={() => setHoveredNum(item.num)}
+                    onFocus={() => {
+                      setHoveredNum(item.num);
+                      bumpScramble(item.num);
+                    }}
                     onBlur={() => setHoveredNum(null)}
                     initial={{
                       opacity: 0,
@@ -268,7 +282,11 @@ export function CreativeMenuOverlay() {
                       </span>
                       <div className="flex flex-col gap-0.5">
                         <span className="font-sans text-xl font-black uppercase leading-none tracking-[-0.02em] sm:text-2xl lg:text-[32px]">
-                          {title}
+                          <ScrambleText
+                            text={title}
+                            triggerKey={scrambleTriggers[item.num] ?? 0}
+                            durationMs={260}
+                          />
                         </span>
                       </div>
                     </div>

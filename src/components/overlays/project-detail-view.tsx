@@ -170,7 +170,7 @@ export function ProjectDetailView({
         <motion.div
           layoutId={useShared ? `project-visual-${project.slug}` : undefined}
           transition={{ type: "spring", stiffness: 360, damping: 32 }}
-          className="relative z-10 flex h-[230px] w-full max-w-[1140px] flex-col items-center justify-center gap-3.5 border-2 border-black bg-card text-card-foreground shadow-[8px_8px_0px_#000000] sm:h-[330px] lg:h-[440px] lg:shadow-[10px_10px_0px_#000000]"
+          className="relative z-10 flex h-[230px] w-full max-w-[1140px] flex-col items-center justify-center gap-3.5 border-2 border-border bg-card text-card-foreground shadow-brutal-xl sm:h-[330px] lg:h-[440px] lg:shadow-brutal-board"
         >
           {/* Floating Corner Sticker */}
           <motion.div
@@ -178,7 +178,7 @@ export function ProjectDetailView({
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             className="absolute -right-2 -top-4 z-10 lg:-right-3 lg:-top-[18px]"
           >
-            <div className="-rotate-2 border-2 border-black bg-foreground px-3 py-1 text-card shadow-[4px_4px_0px_#ffffff] dark:bg-background dark:text-foreground lg:px-4 lg:py-1.5">
+            <div className="-rotate-2 border-2 border-border bg-background px-3 py-1 text-foreground shadow-brutal lg:px-4 lg:py-1.5">
               <span className="block font-mono text-[10px] font-black uppercase tracking-[0.14em] lg:text-[11px]">
                 {project.stickerLabel}
               </span>
@@ -225,10 +225,10 @@ export function ProjectDetailView({
                 aria-selected={isSelected}
                 onClick={() => setActiveShotIdx(idx)}
                 className={cn(
-                  "cursor-pointer border-2 border-black px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:px-3.5 lg:py-[7px] lg:text-[11px]",
+                  "cursor-pointer border-2 border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:px-3.5 lg:py-[7px] lg:text-[11px]",
                   isSelected
-                    ? "bg-black font-black text-white shadow-[3px_3px_0px_#ffffff]"
-                    : "bg-card font-bold text-card-foreground shadow-[3px_3px_0px_#000000] hover:bg-muted"
+                    ? "bg-foreground font-black text-background shadow-[3px_3px_0px_var(--card)]"
+                    : "bg-card font-bold text-card-foreground shadow-brutal-pill hover:bg-muted"
                 )}
               >
                 {shot.label}
@@ -356,7 +356,7 @@ export function ProjectDetailView({
         <div className="relative z-10 flex flex-col gap-6 lg:col-span-5">
           {/* Yellow Impact Highlights Card */}
           <div className="flex flex-col gap-4 border-2 border-border bg-secondary p-5 text-secondary-foreground shadow-brutal-lg lg:gap-[18px] lg:p-7">
-            <div className="flex items-center justify-between border-b-2 border-black pb-3">
+            <div className="flex items-center justify-between border-b-2 border-border pb-3">
               <span className="font-mono text-xs font-black uppercase tracking-[0.14em]">
                 {locale === "en" ? "IMPACT HIGHLIGHTS" : "HIGHLIGHT DAMPAK"}
               </span>
@@ -366,7 +366,7 @@ export function ProjectDetailView({
             <ul className="flex flex-col gap-3.5">
               {project.caseStudy.impacts.map((impact, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center border-2 border-black bg-card text-foreground">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center border-2 border-border bg-card text-foreground">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   <span className="font-sans text-sm font-bold leading-snug">

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { LayoutGroup } from "framer-motion";
+import { ConsoleGreeting } from "@/components/controls/console-greeting";
 import { GlobalShortcuts } from "@/components/controls/global-shortcuts";
 import { CreativeMenuOverlay } from "@/components/overlays/creative-menu-overlay";
 import { ProjectDetailModal } from "@/components/overlays/project-detail-modal";
@@ -27,6 +28,7 @@ export function AppProviders({
           <OverlayProvider>
             <LayoutGroup>
               <PreloaderScreen />
+              <ConsoleGreeting />
               <GlobalShortcuts />
               {children}
               <CreativeMenuOverlay />

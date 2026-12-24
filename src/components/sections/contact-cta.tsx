@@ -8,6 +8,7 @@ import {
   MechanicalStamp,
   PillStamp,
 } from "@/components/motion/mechanical-reveal";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { PROFILE_DATA, type ProfileData } from "@/data/profile";
@@ -64,7 +65,7 @@ export function ContactCta({ profile = PROFILE_DATA }: ContactCtaProps) {
           className="absolute -top-[15px] left-4 border-2 border-border bg-secondary px-3 py-1 text-secondary-foreground shadow-brutal-pill lg:-top-5 lg:left-10 lg:px-4 lg:py-1.5 lg:shadow-brutal"
         >
           <span className="block font-mono text-[10px] font-black uppercase leading-none tracking-[0.14em] lg:text-xs">
-            {dict.contact.pill}
+            <ScrambleText text={dict.contact.pill} />
           </span>
         </PillStamp>
 
@@ -74,7 +75,7 @@ export function ContactCta({ profile = PROFILE_DATA }: ContactCtaProps) {
             id="contact-heading"
             className="max-w-[820px] font-sans text-3xl font-black leading-[1.06] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[58px] lg:leading-[1.03]"
           >
-            {t(profile.contactHeadline)}
+            <ScrambleText text={t(profile.contactHeadline)} />
           </h2>
         </BlockWipeHeading>
         <p className="max-w-[580px] font-sans text-sm font-medium leading-[1.55] text-muted-foreground sm:text-base lg:text-lg lg:leading-[1.6]">

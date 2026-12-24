@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetailView } from "@/components/overlays/project-detail-view";
+import { PROFILE_DATA } from "@/data/profile";
 import { getProjectBySlug, getProjects } from "@/data/projects.server";
 
 interface ProjectPageProps {
@@ -18,9 +19,26 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
+  const canonicalPath = `/projects/${project.slug}`;
+  const fullUrl = `https://${PROFILE_DATA.domain}${canonicalPath}`;
+
   return {
-    title: `${project.title.id} — Alifudin Nuryansyah Putra`,
+    title: project.title.id,
     description: project.summary.id,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      url: fullUrl,
+      title: `${project.title.id} — ${PROFILE_DATA.name}`,
+      description: project.summary.id,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title.id} — ${PROFILE_DATA.name}`,
+      description: project.summary.id,
+    },
   };
 }
 

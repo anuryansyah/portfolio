@@ -209,7 +209,7 @@ export function TechStackOverlay() {
                   scale: 1,
                   transition: { duration: 0.3, delay: 0.1 },
                 }}
-                className="flex w-full max-w-[560px] flex-col gap-5 border-2 border-black bg-card p-6 text-card-foreground shadow-[10px_10px_0px_var(--secondary)] lg:p-8"
+                className="flex w-full max-w-[560px] flex-col gap-5 border-2 border-border bg-card p-6 text-card-foreground shadow-[10px_10px_0px_var(--secondary)] lg:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
                   <Badge
@@ -327,17 +327,17 @@ export function TechStackOverlay() {
                           scale: { duration: 0.3, delay: 0.12 + idx * 0.06 },
                         },
                       }}
-                      className="group flex w-[340px] cursor-pointer flex-col border-2 border-black bg-card text-card-foreground shadow-[10px_10px_0px_var(--secondary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary xl:w-[375px]"
+                      className="group flex w-[340px] cursor-pointer flex-col border-2 border-border bg-card text-card-foreground shadow-[10px_10px_0px_var(--secondary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary xl:w-[375px]"
                     >
                       {/* Card Visual Header */}
                       <div
                         className={cn(
-                          "relative flex h-[196px] flex-col justify-between border-b-2 border-black p-5",
+                          "relative flex h-[196px] flex-col justify-between border-b-2 border-border p-5",
                           PROJECT_ACCENT_SURFACE[project.accentToken]
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="border-2 border-black bg-card px-2 py-0.5 font-mono text-[10px] font-black uppercase text-foreground">
+                          <span className="border-2 border-border bg-card px-2 py-0.5 font-mono text-[10px] font-black uppercase text-foreground">
                             {`${project.number} // ${t(project.category)}`}
                           </span>
                           <span className="font-mono text-[10px] font-black uppercase opacity-80">
@@ -345,7 +345,7 @@ export function TechStackOverlay() {
                           </span>
                         </div>
 
-                        <div className="flex h-[108px] w-full flex-col items-center justify-center gap-1.5 overflow-clip border-2 border-black bg-card text-foreground shadow-[4px_4px_0px_#000000]">
+                        <div className="flex h-[108px] w-full flex-col items-center justify-center gap-1.5 overflow-clip border-2 border-border bg-card text-foreground shadow-brutal">
                           {project.screenshots[0]?.src ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -411,18 +411,18 @@ export function TechStackOverlay() {
                           handleOpenProject(project.slug);
                         }
                       }}
-                      className="flex w-[312px] shrink-0 snap-center cursor-pointer flex-col border-2 border-black bg-card text-card-foreground shadow-[8px_8px_0px_var(--secondary)]"
+                      className="flex w-[312px] shrink-0 snap-center cursor-pointer flex-col border-2 border-border bg-card text-card-foreground shadow-[8px_8px_0px_var(--secondary)]"
                     >
                       <div
                         className={cn(
-                          "flex h-[176px] flex-col justify-between border-b-2 border-black p-4",
+                          "flex h-[176px] flex-col justify-between border-b-2 border-border p-4",
                           PROJECT_ACCENT_SURFACE[project.accentToken]
                         )}
                       >
-                        <span className="w-fit border-2 border-black bg-card px-2 py-0.5 font-mono text-[10px] font-black uppercase text-foreground">
+                        <span className="w-fit border-2 border-border bg-card px-2 py-0.5 font-mono text-[10px] font-black uppercase text-foreground">
                           {`${project.number} // ${t(project.category)}`}
                         </span>
-                        <div className="flex h-[100px] w-full flex-col items-center justify-center gap-1 overflow-clip border-2 border-black bg-card text-foreground shadow-[3px_3px_0px_#000000]">
+                        <div className="flex h-[100px] w-full flex-col items-center justify-center gap-1 overflow-clip border-2 border-border bg-card text-foreground shadow-brutal-pill">
                           {project.screenshots[0]?.src ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
